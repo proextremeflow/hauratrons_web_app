@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/*
+ * Hauratrons design tokens.
+ * Five brand colors only. Bronze is the single accent; Signal is reserved
+ * for "alive" states (status of products that run today).
+ */
+@theme {
+  --color-obsidian: #0c1016;
+  --color-graphite: #202832;
+  --color-bronze: #b9a17c;
+  --color-ivory: #e7e2d9;
+  --color-signal: #61877f;
+
+  /* Derived tones, mixed from the palette rather than invented. */
+  --color-ivory-soft: color-mix(in oklab, #e7e2d9 68%, #0c1016);
+  --color-ivory-faint: color-mix(in oklab, #e7e2d9 44%, #0c1016);
+  --color-line: color-mix(in oklab, #e7e2d9 13%, transparent);
+  --color-line-strong: color-mix(in oklab, #e7e2d9 24%, transparent);
+  --color-panel: color-mix(in oklab, #202832 55%, #0c1016);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-obsidian);
+    color: var(--color-ivory);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    font-stretch: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-bronze);
+    color: var(--color-obsidian);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Expanded display face: the studio's typographic voice. */
+  .type-display {
+    font-stretch: 125%;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    line-height: 0.98;
+  }
+
+  .type-heading {
+    font-stretch: 118%;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+  }
+
+  /* Condensed small type for metadata; replaces the all-caps label habit. */
+  .type-meta {
+    font-stretch: 88%;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+    color: var(--color-ivory-soft);
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .prose-measure {
+    max-width: 38rem;
+  }
+
+  .link-quiet {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 160ms ease;
+  }
+
+  .link-quiet:hover {
+    text-decoration-color: var(--color-bronze);
+  }
+}
+
+/* One orchestrated moment: the mark draws itself on first paint. */
+@keyframes mark-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mark-node {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.mark-animated .mark-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mark-draw 1.4s var(--ease-out-quart) forwards;
+  animation-delay: calc(var(--i, 0) * 140ms + 150ms);
+}
+
+.mark-animated .mark-node {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mark-node 700ms var(--ease-out-quart) forwards;
+  animation-delay: 1.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-animated .mark-stroke,
+  .mark-animated .mark-node {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+  }
+}

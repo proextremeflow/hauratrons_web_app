@@ -29,3 +29,19 @@ export function alternatesFor(key: RouteKey, locale: Locale) {
     },
   };
 }
+
+/**
+ * The page in locale `to` that corresponds to `pathname`, for language
+ * switchers. Pages that exist in every locale map to their translation; any
+ * other page falls back to the home page of the target locale, because linking
+ * to a URL that does not exist would be worse than linking to the home page.
+ */
+export function alternatePath(pathname: string, to: Locale): string {
+  const clean = pathname.split(/[?#]/)[0].replace(/(.)\/+$/, "$1");
+  for (const key of Object.keys(routes.en) as RouteKey[]) {
+    if (locales.some((locale) => routes[locale][key] === clean)) {
+      return routes[to][key];
+    }
+  }
+  return routes[to].home;
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HauratronsMark } from "@/components/brand/hauratrons-mark";
+import { LanguageSwitch } from "@/components/layout/language-switch";
 import { routes, type Locale } from "@/i18n/config";
 import { messages } from "@/i18n/messages";
 import { studio } from "@/data/studio";
@@ -14,17 +15,17 @@ export function LocaleHeader({ locale }: { locale: Locale }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-obsidian/85 backdrop-blur-md">
-      <div className="shell flex h-16 items-center justify-between gap-6">
+      <div className="shell flex h-16 items-center justify-between gap-3 sm:gap-6">
         <Link
           href={routes[locale].home}
           className="flex items-center gap-3"
           aria-label={`${studio.name}, ${t.nav.home}`}
         >
           <HauratronsMark className="size-8" />
-          <span className="type-heading text-[1.05rem]">{studio.shortName}</span>
+          <span className="type-heading hidden text-[1.05rem] min-[400px]:inline">{studio.shortName}</span>
         </Link>
         <nav aria-label={t.nav.label}>
-          <ul className="flex items-center gap-6 text-[0.95rem]">
+          <ul className="flex items-center gap-4 text-[0.95rem] sm:gap-6">
             <li>
               <Link href={routes[locale].privacy} className="text-ivory-soft hover:text-ivory">
                 {t.nav.privacy}
@@ -36,14 +37,11 @@ export function LocaleHeader({ locale }: { locale: Locale }) {
               </Link>
             </li>
             <li>
-              <Link
-                href={routes[other].home}
-                hrefLang={other}
-                lang={other}
+              <LanguageSwitch
+                to={other}
+                label={t.nav.otherLanguage}
                 className="text-bronze hover:text-ivory"
-              >
-                {t.nav.otherLanguage}
-              </Link>
+              />
             </li>
           </ul>
         </nav>

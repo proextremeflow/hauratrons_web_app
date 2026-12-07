@@ -15,7 +15,7 @@ export default function HomePage() {
         <div className="shell grid items-center gap-12 pb-20 pt-16 md:pt-24 lg:grid-cols-[1.25fr_1fr] lg:pb-28">
           <div className="relative z-10">
             <h1>
-              <span className="type-display block text-[clamp(3.25rem,11vw,8.75rem)]">
+              <span className="type-display block text-[clamp(2.75rem,11vw,8.75rem)] min-[360px]:text-[clamp(3.25rem,11vw,8.75rem)]">
                 Hauratrons
               </span>
               <span className="type-heading mt-4 block text-[clamp(1.35rem,3vw,2.25rem)] text-ivory-soft">

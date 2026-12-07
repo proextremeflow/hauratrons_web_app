@@ -6,6 +6,7 @@ import { useEffect, useId, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { HauratronsMark } from "@/components/brand/hauratrons-mark";
 import { navigation } from "@/data/navigation";
+import { LanguageSwitch } from "@/components/layout/language-switch";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -66,14 +67,11 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-6">
-          <Link
-            href="/pl"
-            hrefLang="pl"
-            lang="pl"
+          <LanguageSwitch
+            to="pl"
+            label="Polski"
             className="text-[0.95rem] text-bronze hover:text-ivory"
-          >
-            Polski
-          </Link>
+          />
           <button
             type="button"
             className="flex items-center gap-2 text-[0.95rem] text-ivory-soft hover:text-ivory"
@@ -82,7 +80,7 @@ export function SiteHeader() {
             onClick={() => setOpen((value) => !value)}
           >
             {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
-            <span>{open ? "Close" : "All sections"}</span>
+            <span className="max-[400px]:sr-only">{open ? "Close" : "All sections"}</span>
           </button>
         </div>
       </div>

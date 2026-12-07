@@ -37,6 +37,10 @@ npm run dev                  # http://localhost:3000
 | `npm test` | Unit tests (Vitest) |
 | `npm run check` | All of the above, in order |
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs install, lint, typecheck, test and build on every pull request and on pushes to `main`, using Node.js 22. The build downloads the Archivo font from Google Fonts, so it needs network access.
+
 ## Stack
 
 Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Lucide icons, Vitest. Font: Archivo (variable, with a width axis), served through `next/font`.

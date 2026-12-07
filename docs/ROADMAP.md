@@ -15,7 +15,7 @@ Status legend: **done**, **next**, **later**.
 
 ## 0.2: Production (next)
 
-- [ ] GitHub Actions: lint, typecheck, test, build on every pull request
+- [ ] GitHub Actions: lint, typecheck, test, build on every pull request (workflow written, tick this once it has run green on GitHub)
 - [ ] Dockerfile (Next.js standalone output) and Compose file
 - [ ] Deploy to the VPS behind TLS; set `NEXT_PUBLIC_SITE_URL`
 - [ ] Open Graph image generated from the mark

@@ -1,0 +1,22 @@
+# Keep the build context small and free of local state and secrets.
+.git
+.github
+.next
+node_modules
+coverage
+npm-debug.log*
+
+# Never send environment files or keys into an image build.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Not needed to build the app.
+deploy
+docs
+*.md
+!README.md
+tsconfig.tsbuildinfo
+.DS_Store

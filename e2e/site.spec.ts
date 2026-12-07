@@ -40,6 +40,22 @@ test("security headers are present and the framework is not advertised", async (
   expect(headers["set-cookie"]).toBeUndefined();
 });
 
+test.describe("privacy claims made on the privacy page", () => {
+  const sample = ["/", "/products", "/products/plot-armor", "/privacy", "/contact", "/pl", "/pl/prywatnosc"];
+  for (const path of sample) {
+    test(`${path} loads nothing from other origins and sets no cookies`, async ({ page, baseURL }) => {
+      const origins = new Set<string>();
+      page.on("request", (request) => {
+        const url = new URL(request.url());
+        if (url.protocol === "http:" || url.protocol === "https:") origins.add(url.origin);
+      });
+      await page.goto(path, { waitUntil: "networkidle" });
+      expect([...origins]).toEqual([new URL(baseURL!).origin]);
+      expect(await page.context().cookies()).toEqual([]);
+    });
+  }
+});
+
 test("the language switcher moves between English and Polish", async ({ page }) => {
   await page.goto("/privacy");
   await page.getByRole("link", { name: "Polski" }).first().click();

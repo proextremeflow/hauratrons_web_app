@@ -65,16 +65,26 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <button
-          type="button"
-          className="flex items-center gap-2 text-[0.95rem] text-ivory-soft hover:text-ivory"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
-          <span>{open ? "Close" : "All sections"}</span>
-        </button>
+        <div className="flex items-center gap-6">
+          <Link
+            href="/pl"
+            hrefLang="pl"
+            lang="pl"
+            className="text-[0.95rem] text-bronze hover:text-ivory"
+          >
+            Polski
+          </Link>
+          <button
+            type="button"
+            className="flex items-center gap-2 text-[0.95rem] text-ivory-soft hover:text-ivory"
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+            <span>{open ? "Close" : "All sections"}</span>
+          </button>
+        </div>
       </div>
 
       <div

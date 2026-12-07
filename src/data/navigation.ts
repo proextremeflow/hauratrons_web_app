@@ -45,4 +45,10 @@ export const navigation: NavItem[] = [
     label: "Security",
     description: "How the studio handles security and data.",
   },
+  { href: "/contact", label: "Contact", description: "How to reach the studio." },
+  {
+    href: "/privacy",
+    label: "Privacy",
+    description: "What this website does and does not collect.",
+  },
 ];

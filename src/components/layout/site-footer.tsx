@@ -46,6 +46,9 @@ export function SiteFooter() {
       <div className="shell flex flex-wrap justify-between gap-4 border-t border-line py-6">
         <p className="type-meta">{studio.slogan}</p>
         <p className="type-meta">Everything is connected.</p>
+        <Link href="/pl" hrefLang="pl" lang="pl" className="type-meta text-bronze hover:text-ivory">
+          Polski
+        </Link>
       </div>
     </footer>
   );

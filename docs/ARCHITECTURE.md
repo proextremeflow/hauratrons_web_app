@@ -6,18 +6,25 @@
 2. Room to grow a private **Mission Control** without rebuilding the app.
 3. No infrastructure before it is needed.
 
-## Current shape (v0.1)
+## Current shape (v0.2)
 
 ```
-Browser ──► Next.js (App Router, static prerender)
-              ├── src/app          routes
-              ├── src/components   presentation
-              └── src/data         typed public content (single source of truth)
+Browser ──HTTPS──► Caddy (TLS, HSTS, compression, logs)
+                     └──► Next.js standalone server (static prerender, one health endpoint)
+                            ├── src/app        routes: (en) at the root, pl under /pl
+                            ├── src/components presentation
+                            ├── src/data       typed public content (single source of truth)
+                            ├── src/i18n       typed dictionaries and route table
+                            └── src/proxy.ts   404 for unknown product slugs, before streaming
 ```
 
-- Every public page is static. There is no database, no API and no user data.
-- `cacheComponents` is enabled. Product pages are prerendered from `generateStaticParams`; an unknown slug resolves to `notFound()`.
+- Every public page is static. There is no database, no user data, no cookies and no outbound request. Tests check the same-origin and no-cookie claims.
+- `cacheComponents` is enabled. Product pages are prerendered from `generateStaticParams`. A streamed page always starts with HTTP 200, so `src/proxy.ts` answers unknown product slugs with a real 404 before streaming starts.
 - Content and presentation are separate: pages read typed objects from `src/data` and render them with shared components. A product appears in the catalog, the home page, channel pages (web apps, AI laboratory, plugins), the footer and the sitemap from one entry in `src/data/products.ts`.
+- **Languages.** English is the default and lives at the root URLs, so no existing link changed. Polish lives under `/pl` in its own route group with its own root layout (`<html lang="pl">`). Dictionaries are typed (`satisfies Record<Locale, Messages>`) and a unit test rejects a missing key. The language switcher links to the translation of the current page when there is one and to the other language's home page otherwise (`alternatePath`). Pages that exist in both languages declare `hreflang` alternates and appear with alternates in the sitemap. Adding a language is described at the top of `src/i18n/config.ts`.
+- **Fonts** are self-hosted (Archivo variable, OFL-1.1, `src/app/fonts/`) so the build needs no network and the site loads nothing from other origins.
+- **Security headers** come from `src/lib/security-headers.ts` through `next.config.ts`. HSTS and `upgrade-insecure-requests` are added by Caddy. See [SECURITY.md](SECURITY.md).
+- **Health.** `GET /api/health` returns `{status, version}` with `no-store`. `version` comes from `APP_VERSION`, set at build and run time.
 
 ### Design system
 
@@ -39,7 +46,7 @@ The mark (`src/components/brand/hauratrons-mark.tsx`) is a hexagon holding two p
 
 Skip link, visible focus ring, semantic landmarks and headings, `aria-current` in navigation, real table markup for the product register, status conveyed in text (not only by colour), and support for reduced motion.
 
-## Mission Control (planned)
+## Mission Control, also called Command Center (planned, not built)
 
 Mission Control is a private dashboard for running the studio: repositories, builds and tests, releases, tasks and sprints, and reports from development agents.
 
@@ -62,14 +69,57 @@ There is no `/mission-control` route. It returns 404, and `robots.txt` disallows
 
 Mission Control code must never be imported by public pages, and public content must never carry private data.
 
-## Deployment (planned)
+### Design: what it shows
 
-Target: a VPS running Docker Compose behind a TLS-terminating reverse proxy.
+| Module | Source | Notes |
+|---|---|---|
+| Repository inventory | GitHub App, read-only | Names and visibility only for repositories the owner chooses to list |
+| Project status and milestones | Issues, milestones, project boards | Rendered with an evidence level for each claim |
+| AI agent activity | Reports attached to pull requests | Each with its verification commands and result; never raw transcripts |
+| Deployment status | The deploy workflows' runs and `/api/health` | Version live per environment, last release, last rollback |
+| Monitoring | External uptime checks and the health endpoint | Read-only |
+| Documentation | Rendered from repository docs | |
+| Product management | `src/data/products.ts` and issues | |
+| Finance overview | Studio-level figures the owner publishes to it | **Aggregates only.** Personal finance data of any product never enters Mission Control |
 
-- CI (GitHub Actions): lint, typecheck, test, build, then an image pushed to a private registry.
-- Deploy: manual approval, pull the image, restart, health check, roll back to the previous tag on failure.
-- Secrets live in the server environment and in GitHub environments, never in the repository.
+### Design: how it is kept apart
+
+- **Separate deployment.** Its own container, its own subdomain, its own origin and cookies. The public site never reads from it and never links to its internals.
+- **Separate trust zone.** It holds credentials (a GitHub App key, session secrets) that the public site must never see. Different environment files, different secrets, no shared volume.
+- **Cryptocurrency or trading execution is out of scope.** Such systems run elsewhere and are never reachable from the public site or from Mission Control. At most Mission Control may display a read-only status that the owner chooses to publish.
+- **Least privilege.** The GitHub integration is a GitHub App with read-only permissions. Authorisation is checked on the server for every request and every Server Function, deny by default (`access.ts`).
+- **Never exposed:** private repository contents, credentials, personal finance data, internal reports. The public status of a product comes only from `src/data`.
+- **Prerequisites before any route or login exists:** the list in [SECURITY.md](SECURITY.md#requirements-for-anything-that-adds-accounts-or-admin-features), including MFA for administrators and nonce-based CSP on those routes. Which sign-in method provides the MFA (a GitHub account with enforced two-factor, or passkeys) is an owner decision.
+
+## Deployment
+
+```
+GitHub (main) ──► ci: lint, types, unit, e2e + axe, audit, image build ─┐
+                                                                         ├─► deploy (manual, owner only, approval)
+developer ──► security: secret scan, CodeQL, dependency review ─────────┘        │
+                                                                                  ▼
+                              GHCR image (by digest) ──► VPS: Docker Compose: Caddy ──► web (non-root, read-only)
+                                                          deploy.sh: health gate ──► automatic rollback
+```
+
+Details, purchase requirements, server setup and verification status: [DEPLOYMENT.md](DEPLOYMENT.md). Backups and recovery: [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md). The pipeline was written and statically checked but **has not run on GitHub or on a server**.
+
+Decisions that shaped it:
+
+- **VPS with Docker Compose** rather than shared hosting or a platform product: full control of the process, TLS and headers, identical environments, easy rollback.
+- **One environment per host.** Staging and production run the same Compose file with different env files.
+- **Images are environment-specific** because `NEXT_PUBLIC_*` values are inlined at build time.
+- **Deploy by digest, verify by version.** The script accepts a release only when `/api/health` reports exactly the version it deployed.
 
 ## Environment variables
 
-See `.env.example`. Variables prefixed `NEXT_PUBLIC_` reach the browser and must never hold secrets.
+See `.env.example` for development and `deploy/env.example` for servers.
+
+| Variable | When read | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | build | Canonical URLs, sitemap, social cards |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | build | Public contact address; the page says one will be published while it is empty |
+| `APP_VERSION` | build and run | Release identifier reported by `/api/health` |
+| `MISSION_CONTROL_ENABLED`, `MISSION_CONTROL_ALLOWLIST` | run | Read by the deny-by-default policy; no route exists yet |
+
+Variables prefixed `NEXT_PUBLIC_` reach the browser and must never hold secrets.

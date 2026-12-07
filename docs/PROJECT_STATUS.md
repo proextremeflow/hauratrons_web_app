@@ -1,0 +1,67 @@
+# Project status
+
+What is done, and how it was checked. Every result below comes from a command that was actually run; nothing is carried over from memory or from an earlier run. Where something has **not** been run, it says so.
+
+## Verified state
+
+| | |
+|---|---|
+| Date | 2026-12-07 |
+| Branch | `feature/production-readiness` |
+| Code state verified | commit `188ee46` (later commits on the branch change documentation only) |
+| Machine | Linux development sandbox, Node.js 22.23.5, npm 10.9.9, Google Chrome for Testing 158 |
+| Starting point | clean `npm ci` from the lockfile, `.next` and `node_modules` removed first |
+
+## Checks that were run
+
+| Check | Command | Result |
+|---|---|---|
+| Install from lockfile | `npm ci` | exit 0, 0 vulnerabilities |
+| Lint | `npm run lint` | exit 0 |
+| Typecheck | `npm run typecheck` | exit 0 |
+| Unit tests | `npm test` | 7 files, **40 tests passed** |
+| Production build | `npm run build` | exit 0, 34 static pages generated |
+| End-to-end and accessibility | `npx playwright test` (desktop Chrome and Pixel 7 profile, against `.next/standalone/server.js`) | **158 passed, 0 failed**, 18 skipped by design (narrow-screen and keyboard checks run on one profile only) |
+| Deploy and rollback logic | `bash deploy/test-deploy.sh` | **25 checks passed**; disabling the rollback in a copy made the suite fail |
+| Shell scripts | `shellcheck -s sh deploy/deploy.sh`, `shellcheck -s bash deploy/test-deploy.sh` | exit 0 |
+| Workflow files | `actionlint -shellcheck=shellcheck .github/workflows/*.yml` | exit 0 |
+| Compose file | `docker compose --env-file deploy/env.example -f deploy/compose.yaml config -q` | exit 0 |
+| Dependency vulnerabilities | `npm audit --omit=dev --audit-level=high` | 0 vulnerabilities |
+
+What the end-to-end suite covers, on each of 17 public pages unless stated: HTTP 200, `lang`, exactly one `h1`, a title; axe rules for WCAG 2.0, 2.1 and 2.2 level A and AA with no violations; no horizontal overflow at 412 px (and at 320 px on the desktop profile). Also: real 404s for unknown, traversal-style and malformed product slugs and for unknown routes in both languages; the health endpoint; security headers and the absence of `X-Powered-By` and `Set-Cookie`; the language switcher in both directions and its fallback; `robots.txt` and the sitemap alternates; `/mission-control` returns 404; the skip link is the first Tab stop; on seven pages, every request goes to the site's own origin and no cookie is set.
+
+Automated accessibility rules find only part of the problems. A manual review is still needed.
+
+## Defects found by these checks and fixed
+
+1. Unknown product slugs returned HTTP 200 on the first request (a streamed page cannot change its status). Fixed with `src/proxy.ts`; verified on the standalone server.
+2. The language switcher always went to the other language's home page. It now goes to the matching page when there is one.
+3. The Polish header overflowed by 2 px on a 412 px phone, and the English header by 14 px at 320 px.
+4. Page titles such as "Documentation" were as wide as a 412 px screen and overflowed on narrower common phones; headings now scale down.
+5. The first end-to-end run attached to a stale server from an earlier build, which would have produced meaningless results. The Playwright configuration now refuses to reuse a running server.
+
+## Not verified
+
+| Item | Why | What would verify it |
+|---|---|---|
+| GitHub Actions workflows | Never run; this environment has no way to run them | Open the pull request and read the checks |
+| Container image build and the hardened start | Container registries are unreachable from the development sandbox, so the base image could not be pulled | The `docker` job in `ci.yml`, or a build on any machine with registry access |
+| Caddyfile syntax | A Caddy binary was downloaded to check it, but the sandbox's permission rules declined to run it, so it was removed unused | The `docker` job runs `caddy validate` |
+| TLS issuance, renewal, HSTS, HTTP/3 | No host or domain | Staging server |
+| Staging deploy, rollback and backup restore on a real host | No server | Staging server; see the drills below |
+| Behaviour in Firefox, Safari and real phones | Only Chrome profiles were used | Manual or extended browser matrix |
+| Screen reader, keyboard-only and zoom review | Not done | Manual review |
+| CodeQL, gitleaks, dependency review | Never run | Pull request |
+
+## Drills and rehearsals
+
+| Drill | Last done | Result |
+|---|---|---|
+| Restore from provider backup | never | |
+| Rebuild on a new server | never | |
+| Manual rollback on staging | never | |
+| Incident response walkthrough | never | |
+
+## Owner decisions still open
+
+See [AGENT_HANDOFF.md](AGENT_HANDOFF.md#owner-decisions).

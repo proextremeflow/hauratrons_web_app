@@ -75,3 +75,5 @@ Isolated verification on 2026-12-09: `git hash-object catalog-search.ts` matched
 ## Catalog comparison — 2026-12-09
 
 Added a local three-product comparison on the existing English catalog, with duplicate selection disabled, separate current/planned capabilities, and unit/browser regression cases. Full verification pending. No new dependencies, routes, external requests or persistence. The earlier verification applies only to its stated code revision.
+
+Isolated verification on 2026-12-09: TypeScript 5.8.3, `tsc --strict --target ES2020 --module commonjs catalog-comparison.ts` against a minimal Product fixture; five Node.js 22.16.0 assertions passed (order/deduplication/cap, empty, missing, catalog immutability, selection immutability). Git blob 1fdafbc998541c04c9ab78c803a78f90017063f1 matched the committed helper. Full Next.js build and UI test not run: git remote access from the test environment failed with DNS resolution error. This is not a full project typecheck or Vitest/Playwright run.

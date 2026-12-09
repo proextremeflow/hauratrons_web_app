@@ -71,3 +71,7 @@ See [AGENT_HANDOFF.md](AGENT_HANDOFF.md#owner-decisions).
 Implemented local search, field/status filters, result count, empty state and reset on the existing English product page. Added unit and browser regression tests. The checks recorded above apply to the earlier commit only. Full dependency install, lint, typecheck, unit suite, build and browser suite have not been run for this change; verification is pending in a complete development environment. No deployment or authentication changes.
 
 Isolated verification on 2026-12-09: `git hash-object catalog-search.ts` matched the committed blob `12c643ed2d9874a99416c6d3908c54fbc74776a0`. TypeScript 5.8.3 compiled that exact search module with `--strict --target ES2020 --module commonjs` against fixture type/status modules. Node.js 22.16.0 passed 7 isolated assertions (blank input, accents and case, multiword mismatch, combined filters, empty results, planned content, immutability). This is not a full project typecheck, Vitest run or browser test.
+
+## Catalog comparison — 2026-12-09
+
+Added a local three-product comparison on the existing English catalog, with duplicate selection disabled, separate current/planned capabilities, and unit/browser regression cases. Full verification pending. No new dependencies, routes, external requests or persistence. The earlier verification applies only to its stated code revision.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/layout/page-intro";
+import { CatalogComparison } from "@/components/products/catalog-comparison";
 import { CatalogExplorer } from "@/components/products/catalog-explorer";
 import { StatusTag } from "@/components/products/status-tag";
 import { products } from "@/data/products";
@@ -37,6 +38,7 @@ export default function ProductsPage() {
         </dl>
       </PageIntro>
 
+      <CatalogComparison items={products} />
       <CatalogExplorer items={products} />
     </>
   );

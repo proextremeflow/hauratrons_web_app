@@ -65,3 +65,7 @@ Automated accessibility rules find only part of the problems. A manual review is
 ## Owner decisions still open
 
 See [AGENT_HANDOFF.md](AGENT_HANDOFF.md#owner-decisions).
+
+## Catalog discovery — follow-up (2026-12-09)
+
+Implemented local search, field/status filters, result count, empty state and reset on the existing English product page. Added unit and browser regression tests. The checks recorded above apply to the earlier commit only. Full dependency install, lint, typecheck, unit suite, build and browser suite have not been run for this change; verification is pending in a complete development environment. No deployment or authentication changes.

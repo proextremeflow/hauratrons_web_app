@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 test("catalog filters, empty state and reset", async ({ page }) => {
   await page.goto("/products");
   const search = page.getByRole("searchbox", { name: "Search products" });
-  await page.getByLabel("Field", { exact: true }).selectOption("security");
-  await page.getByLabel("Development status", { exact: true }).selectOption("prototype");
+  await page.getByRole("combobox", { name: "Field", exact: true }).selectOption("security");
+  await page.getByRole("combobox", { name: "Development status", exact: true }).selectOption("prototype");
   await expect(page.getByRole("status")).toContainText("2 of");
   await search.fill("operator console");
   await expect(page.getByRole("heading", { name: "LunaGuard", exact: true })).toBeVisible();

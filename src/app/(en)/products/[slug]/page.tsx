@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ReleaseNote } from "@/components/products/release-note";
 import { StatusTag } from "@/components/products/status-tag";
+import { getArea } from "@/data/areas";
 import { getProduct, getRelated, products } from "@/data/products";
-import { categoryMeta, statusMeta } from "@/data/status";
+import { getEditionReleases, getRelease } from "@/data/releases";
+import { statusMeta } from "@/data/status";
 
 // Every catalog product is prerendered. Unknown slugs fall through to notFound().
 export function generateStaticParams() {
@@ -29,6 +32,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   if (!product) notFound();
 
   const related = getRelated(product);
+  const area = getArea(product.area);
+  const release = getRelease(product.slug);
+  const editionReleases = getEditionReleases(product.slug);
 
   return (
     <article>
@@ -40,7 +46,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           <span aria-hidden className="mx-2">
             /
           </span>
-          <span>{categoryMeta[product.category].label}</span>
+          <Link href={area.href} className="link-quiet hover:text-ivory">
+            {area.label}
+          </Link>
         </nav>
         <StatusTag status={product.status} />
         <h1 className="type-display mt-5 text-5xl md:text-8xl">{product.name}</h1>
@@ -104,6 +112,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                     <StatusTag status={edition.status} />
                     <h3 className="type-heading mt-3 text-xl">{edition.name}</h3>
                     <p className="mt-2 text-ivory-soft">{edition.summary}</p>
+                    {editionReleases
+                      .filter((item) => item.edition === edition.name)
+                      .map((item) => (
+                        <div key={item.edition} className="mt-4 border-t border-line pt-4">
+                          <ReleaseNote release={item} />
+                        </div>
+                      ))}
                   </li>
                 ))}
               </ul>
@@ -116,6 +131,18 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             <h2 className="type-meta">Status</h2>
             <p className="mt-2">{statusMeta[product.status].description}</p>
           </div>
+          {release ? (
+            <div>
+              <h2 className="type-meta">
+                <Link href="/status" className="link-quiet hover:text-ivory">
+                  Release
+                </Link>
+              </h2>
+              <div className="mt-2">
+                <ReleaseNote release={release} />
+              </div>
+            </div>
+          ) : null}
           <div>
             <h2 className="type-meta">Disciplines</h2>
             <ul className="mt-2 space-y-1">

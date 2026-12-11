@@ -3,6 +3,8 @@ import { navigation } from "./navigation";
 import { getProduct, products } from "./products";
 import { devlog, roadmap } from "./studio";
 import { statusMeta } from "./status";
+import { releases } from "./releases";
+import { areas } from "./areas";
 
 describe("product catalog", () => {
   it("has unique, URL-safe slugs", () => {
@@ -47,7 +49,7 @@ describe("public content safety", () => {
     /\b(?:token|password|secret)\s*[:=]/i,
     /@[a-z0-9-]+\.[a-z]{2,}/i, // e-mail addresses
   ];
-  const corpus = JSON.stringify({ products, devlog, roadmap, navigation });
+  const corpus = JSON.stringify({ products, devlog, roadmap, navigation, releases, areas });
 
   it.each(forbidden.map((pattern) => [pattern.source, pattern]))(
     "contains no match for %s",

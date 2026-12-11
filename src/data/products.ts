@@ -15,6 +15,7 @@ export const products: Product[] = [
     summary:
       "Two commanders fight with will, trust and credibility instead of hit points. Cards manipulate, bluff and react in secret, while the soundtrack follows the tension of every turn.",
     category: "interactive",
+    area: "games",
     status: "in-development",
     flagship: true,
     disciplines: ["Game design", "Psychology", "Adaptive audio", "Unreal Engine"],
@@ -36,6 +37,18 @@ export const products: Product[] = [
     ],
     related: ["resonance-engine", "voice-lab", "creative-lab"],
     channels: [],
+    editions: [
+      {
+        name: "Plot Armor PC",
+        summary: "The Unreal Engine edition for desktop, and later VR.",
+        status: "in-development",
+      },
+      {
+        name: "Plot Armor Mobile",
+        summary: "An Android edition with an offline AI opponent and private online rooms.",
+        status: "in-development",
+      },
+    ],
   },
   {
     slug: "lunaguard",
@@ -44,6 +57,7 @@ export const products: Product[] = [
     summary:
       "LunaGuard collects events from sensors and systems, keeps a live model of the protected site, opens incidents and recommends actions. A human operator approves every command.",
     category: "security",
+    area: "software",
     status: "prototype",
     flagship: true,
     disciplines: ["PSIM", "Digital twin", "Operator support", "Python"],
@@ -72,6 +86,7 @@ export const products: Product[] = [
     summary:
       "An Unreal Engine environment that simulates buildings, sensors, cameras and intrusion scenarios. It drives LunaGuard with realistic events, so behaviour can be tested without real hardware.",
     category: "security",
+    area: "software",
     status: "prototype",
     flagship: true,
     disciplines: ["Simulation", "Unreal Engine", "Scenario design", "Testing"],
@@ -96,6 +111,7 @@ export const products: Product[] = [
     summary:
       "A system that turns signals into decisions and decisions into sound, image and action, then learns from the response. It combines interchangeable AI models, classifiers and expert rules rather than relying on one language model.",
     category: "ai",
+    area: "ai-laboratory",
     status: "experimental",
     flagship: true,
     disciplines: ["Cybernetics", "Multimodal AI", "Adaptive audio", "Decision support"],
@@ -154,6 +170,7 @@ export const products: Product[] = [
     summary:
       "A workspace for generating and directing synthetic voices with local text-to-speech and speech recognition. Its first work is the voiced dialogue of Plot Armor.",
     category: "ai",
+    area: "ai-laboratory",
     status: "experimental",
     disciplines: ["Speech synthesis", "Speech recognition", "Narrative"],
     current: ["Offline voiced lines and subtitles produced for Plot Armor"],
@@ -165,12 +182,36 @@ export const products: Product[] = [
     channels: ["ai-laboratory"],
   },
   {
+    slug: "ai-lab",
+    name: "Hauratrons AI Lab",
+    tagline: "The studio's private command center for AI-assisted development.",
+    summary:
+      "An internal tool that queues product work, assigns it to AI agents in isolated runners and asks the owner to approve every costly or irreversible step. It is used inside the studio only and is not offered as a public service.",
+    category: "ai",
+    area: "ai-laboratory",
+    status: "prototype",
+    disciplines: ["Agent orchestration", "Approval workflows", "DevSecOps"],
+    current: [
+      "First version under review, with a task workflow and an isolated runner",
+      "Automated tests that pass in continuous integration",
+    ],
+    planned: [
+      "Mobile dashboard with spoken product directives",
+      "Live logs, artifact previews and approval requests",
+      "Spending limits per month, with paid AI calls off until a budget is set",
+      "Private access only, separate from this website",
+    ],
+    related: ["resonance-engine"],
+    channels: ["ai-laboratory"],
+  },
+  {
     slug: "cyberdeck-x",
     name: "CyberDeck X",
     tagline: "A modular ESP32-S3 platform for learning electronics and communication.",
     summary:
       "A hardware kit for experiments with sensors, radio communication and authorized signal diagnostics, designed for education.",
     category: "hardware",
+    area: "hardware",
     status: "concept",
     disciplines: ["Embedded systems", "ESP32-S3", "Education"],
     current: [],
@@ -188,6 +229,7 @@ export const products: Product[] = [
     summary:
       "An experimental environment that visualizes physiological data in virtual reality and adapts the scene to it. It is a research project, not a medical device.",
     category: "learning",
+    area: "ai-laboratory",
     status: "experimental",
     disciplines: ["Virtual reality", "Biofeedback", "Data visualization"],
     current: ["Early research code"],
@@ -202,6 +244,7 @@ export const products: Product[] = [
     summary:
       "A language-learning platform that uses AI for conversation practice and feedback.",
     category: "learning",
+    area: "software",
     status: "concept",
     disciplines: ["Education", "Language models"],
     current: [],
@@ -216,6 +259,7 @@ export const products: Product[] = [
     summary:
       "Hands-on exercises in network security, information analysis and AI, built for legal, authorized practice environments.",
     category: "learning",
+    area: "software",
     status: "concept",
     disciplines: ["Cybersecurity", "Networking", "Education"],
     current: [],
@@ -230,6 +274,7 @@ export const products: Product[] = [
     summary:
       "Tools for comparing offers, exploring spatial data and testing valuation models to support decisions.",
     category: "learning",
+    area: "software",
     status: "experimental",
     disciplines: ["Data analysis", "Geospatial data", "Valuation models"],
     current: ["Early analysis code"],
@@ -244,6 +289,7 @@ export const products: Product[] = [
     summary:
       "The studio's creative practice: music, concept art, books, animation, figures and 3D models. It shapes how every Hauratrons product looks and sounds.",
     category: "creative",
+    area: "creative",
     status: "ongoing",
     disciplines: ["Music", "Concept art", "3D", "Narrative"],
     current: [

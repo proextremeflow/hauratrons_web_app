@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HauratronsMark } from "@/components/brand/hauratrons-mark";
 import { SystemMap } from "@/components/home/system-map";
 import { ProductRegister } from "@/components/products/product-register";
+import { areas } from "@/data/areas";
 import { products } from "@/data/products";
 import { disciplines, principles, studio } from "@/data/studio";
 
@@ -82,6 +83,34 @@ export default function HomePage() {
             stays in control, and every claim about a product matches what actually runs.
           </p>
         </div>
+      </section>
+
+      {/* Portal areas */}
+      <section aria-labelledby="areas" className="shell py-12">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <h2 id="areas" className="type-display text-4xl md:text-5xl">
+            Studio areas
+          </h2>
+          <Link href="/status" className="link-quiet text-ivory-soft hover:text-ivory">
+            Release status of every product
+          </Link>
+        </div>
+        <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {areas.map((area) => (
+            <li key={area.area} className="bg-obsidian">
+              <Link href={area.href} className="group block h-full p-6 md:p-8">
+                <h3 className="type-heading text-2xl group-hover:text-bronze">{area.label}</h3>
+                <p className="mt-3 text-ivory-soft">{area.description}</p>
+              </Link>
+            </li>
+          ))}
+          <li className="bg-obsidian">
+            <Link href="/about" className="group block h-full p-6 md:p-8">
+              <h3 className="type-heading text-2xl group-hover:text-bronze">Studio</h3>
+              <p className="mt-3 text-ivory-soft">Who builds this, and the rules the work follows.</p>
+            </Link>
+          </li>
+        </ul>
       </section>
 
       {/* Flagship products and how they connect */}

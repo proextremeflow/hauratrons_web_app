@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/layout/page-intro";
-import { ChannelView } from "@/components/products/channel-view";
+import { AreaView } from "@/components/areas/area-view";
 
 export const metadata: Metadata = {
   title: "AI laboratory",
@@ -17,6 +17,10 @@ const methods = [
   {
     title: "Local by default",
     body: "Models run on the studio's own hardware wherever they can. That keeps data private and makes behaviour reproducible.",
+  },
+  {
+    title: "A person approves",
+    body: "Agents work in isolated environments and propose changes. Spending, releases and anything that cannot be undone wait for the owner's approval.",
   },
   {
     title: "Measured against something real",
@@ -44,7 +48,7 @@ export default function AiLaboratoryPage() {
         <h2 id="method" className="type-heading text-3xl">
           How the lab works
         </h2>
-        <ul className="mt-10 grid gap-10 md:grid-cols-3">
+        <ul className="mt-10 grid gap-10 md:grid-cols-2">
           {methods.map((method) => (
             <li key={method.title} className="border-t border-line-strong pt-5">
               <h3 className="type-heading text-xl text-bronze">{method.title}</h3>
@@ -53,7 +57,17 @@ export default function AiLaboratoryPage() {
           ))}
         </ul>
       </section>
-      <ChannelView channel="ai-laboratory" label="Laboratory projects" />
+      <AreaView area="ai-laboratory" label="Laboratory projects" />
+      <section aria-labelledby="private" className="shell border-t border-line py-16">
+        <h2 id="private" className="type-heading text-3xl">
+          Private tools stay private
+        </h2>
+        <p className="prose-measure mt-4 text-ivory-soft">
+          The studio&apos;s command center and its AI agents do not run on this website and cannot
+          be reached from it. This site is read-only: it has no login, no accounts and no way to
+          start or control any agent.
+        </p>
+      </section>
     </>
   );
 }

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { PageIntro } from "@/components/layout/page-intro";
-import { routes, type Locale } from "@/i18n/config";
-import { messages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { localizePath } from "@/i18n/routes";
 
 /** Privacy notice. One component for every locale; the text lives in the dictionary. */
 export function PrivacyContent({ locale }: { locale: Locale }) {
-  const t = messages[locale].privacy;
+  const t = getDictionary(locale).privacy;
 
   return (
     <>
@@ -28,8 +29,8 @@ export function PrivacyContent({ locale }: { locale: Locale }) {
             {section.title}
           </h2>
           <div className="prose-measure space-y-4 text-ivory-soft">
-            {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            {section.items ? (
+            {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {section.items.length > 0 ? (
               <ul className="space-y-3">
                 {section.items.map((item) => (
                   <li key={item} className="flex gap-4">
@@ -43,7 +44,7 @@ export function PrivacyContent({ locale }: { locale: Locale }) {
         </section>
       ))}
       <p className="shell py-12">
-        <Link href={routes[locale].contact} className="link-quiet text-ivory-soft hover:text-ivory">
+        <Link href={localizePath("/contact", locale)} className="link-quiet text-ivory-soft hover:text-ivory">
           {t.contactLink}
         </Link>
       </p>

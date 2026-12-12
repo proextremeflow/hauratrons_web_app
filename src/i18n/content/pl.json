@@ -1,0 +1,304 @@
+{
+  "studio": {
+    "slogan": "Projektujemy kolejną rzeczywistość.",
+    "motto": "Różne instrumenty. Jeden wszechświat.",
+    "description": "Niezależne studio, które tworzy własne oprogramowanie, technologię AI, gry, symulacje, narzędzia bezpieczeństwa i elektronikę, a następnie łączy je wspólną warstwą inteligencji."
+  },
+  "disciplines": [
+    { "name": "Sztuczna inteligencja", "detail": "Wymienne modele, klasyfikatory i reguły eksperckie, które pracują razem." },
+    { "name": "Cybernetyka", "detail": "Systemy, które obserwują, decydują i korygują się dzięki sprzężeniu zwrotnemu." },
+    { "name": "Psychologia", "detail": "Zaufanie, wola i manipulacja jako mechanika gry i jako coś, przed czym trzeba się bronić." },
+    { "name": "Bezpieczeństwo", "detail": "Ochrona obiektów, symulacja i testy prowadzone za zgodą właściciela." },
+    { "name": "Symulacja", "detail": "Wirtualne obiekty i scenariusze, w których można przećwiczyć rzeczywistość." },
+    { "name": "Media interaktywne", "detail": "Gry, VR i prezentacja, które dopasowują się do odbiorcy." },
+    { "name": "Dźwięk i muzyka", "detail": "Muzyka adaptacyjna, głosy i analiza dźwięku." },
+    { "name": "Elektronika", "detail": "Platformy wbudowane do nauki i diagnostyki." }
+  ],
+  "principles": [
+    { "title": "Niezależne produkty", "body": "Każdy produkt ma własne repozytorium, cykl wydań i cel. Technologię współdzielą przez określone interfejsy, nigdy przez kopiowanie kodu." },
+    { "title": "Decyduje człowiek", "body": "Tam, gdzie decyzje mają znaczenie, AI rekomenduje, a zatwierdza człowiek. LunaGuard nie wykona żadnego polecenia bez operatora." },
+    { "title": "Najpierw lokalnie", "body": "Gdzie to możliwe, modele AI działają na sprzęcie studia albo w obiekcie klienta. Wrażliwe dane nie opuszczają go bez świadomej decyzji." },
+    { "title": "Uczciwy status", "body": "Ta strona oddziela to, co istnieje, od tego, co planowane. Każdy produkt ma podany rzeczywisty etap rozwoju." }
+  ],
+  "roadmap": {
+    "foundations": {
+      "title": "Fundamenty",
+      "window": "grudzień 2026",
+      "goals": [
+        "Uruchomienie portalu z pełnym katalogiem produktów",
+        "Objęcie każdego produktu prywatną kontrolą wersji z automatycznymi testami",
+        "Ustabilizowanie wersji alfa Plot Armor",
+        "Utrzymanie sprawnej pętli testowej LunaGuard i Phantom Grid"
+      ]
+    },
+    "first-playtest": {
+      "title": "Pierwsze testy z graczami",
+      "window": "początek 2027",
+      "goals": [
+        "Zamknięte testy Plot Armor z graczami spoza studia",
+        "Wydzielenie rdzenia Resonance Engine z pierwszego demonstratora",
+        "Rekomendacje Resonance w LunaGuard obok dotychczasowych reguł"
+      ]
+    },
+    "mission-control": {
+      "title": "Mission Control",
+      "window": "2027",
+      "goals": [
+        "Prywatny panel studia za prawdziwym uwierzytelnieniem",
+        "Status repozytoriów, kompilacji i testów w jednym miejscu",
+        "Raporty agentów programistycznych dołączone do ich pull requestów"
+      ]
+    },
+    "platform": {
+      "title": "Platforma",
+      "window": "później",
+      "goals": [
+        "Resonance SDK i wtyczka do Unreal Engine",
+        "Pilotażowe wdrożenie LunaGuard",
+        "Publiczne wydania z Voice Lab i Creative Lab"
+      ]
+    }
+  },
+  "devlog": {
+    "portal-online": {
+      "title": "Portal studia już działa",
+      "body": "Pierwsza wersja tej strony: katalog produktów, strony studia i podstawy prywatnego Mission Control."
+    },
+    "plot-armor-will": {
+      "title": "Plot Armor: wola, załamanie i muzyka adaptacyjna",
+      "body": "Jednostki mają teraz Wolę. Presja ją osłabia, a gdy spadnie do zera, jednostka się załamuje i jej dowódca traci wiarygodność. W głównym trybie pojawiły się ukryte reakcje i blef, a muzyka bitewna stała się adaptacyjna: cztery zsynchronizowane warstwy podążają za napięciem walki."
+    },
+    "lunaguard-phantom-grid": {
+      "title": "LunaGuard spotyka Phantom Grid",
+      "body": "Serwer LunaGuard odbiera teraz zdarzenia z obiektu symulowanego w Phantom Grid, na bieżąco aktualizuje jego cyfrowego bliźniaka i otwiera incydenty. Całą pętlę sprawdza automatyczny test end-to-end."
+    }
+  },
+  "navigation": {
+    "/": { "label": "Start", "description": "Studio w skrócie." },
+    "/games": { "label": "Gry", "description": "Gry i interaktywne opowieści." },
+    "/software": { "label": "Oprogramowanie", "description": "Aplikacje do ochrony, symulacji, nauki i analizy." },
+    "/ai-laboratory": { "label": "Laboratorium AI", "description": "Badania nad inteligencją adaptacyjną, głosem i agentami." },
+    "/hardware": { "label": "IoT i sprzęt", "description": "Elektronika i urządzenia połączone z siecią." },
+    "/media": { "label": "Muzyka i media", "description": "Muzyka, grafika i opowieści." },
+    "/status": { "label": "Status", "description": "Etap wydania każdego produktu wraz z uzasadnieniem." },
+    "/about": { "label": "Studio", "description": "Jak pracuje studio." },
+    "/products": { "label": "Wszystkie produkty", "description": "Każdy produkt, jego status i to, co istnieje dziś." },
+    "/web-apps": { "label": "Aplikacje webowe", "description": "Produkty, które działają w przeglądarce." },
+    "/plugins": { "label": "Wtyczki", "description": "Wtyczki do silników gier i audio oparte na technologii studia." },
+    "/documentation": { "label": "Dokumentacja", "description": "Gdzie szukać dokumentacji produktów." },
+    "/devlog": { "label": "Dziennik prac", "description": "Notatki z warsztatu." },
+    "/roadmap": { "label": "Plan rozwoju", "description": "Co dalej i kiedy." },
+    "/security": { "label": "Bezpieczeństwo", "description": "Jak studio dba o bezpieczeństwo i dane." },
+    "/contact": { "label": "Kontakt", "description": "Jak skontaktować się ze studiem." },
+    "/privacy": { "label": "Prywatność", "description": "Co ta strona zbiera, a czego nie." }
+  },
+  "areas": {
+    "games": { "label": "Gry", "description": "Gry i interaktywne opowieści na PC, urządzenia mobilne, a później także VR." },
+    "software": { "label": "Oprogramowanie", "description": "Aplikacje do zarządzania ochroną, symulacji, nauki i analizy." },
+    "ai-laboratory": { "label": "Laboratorium AI", "description": "Badania nad inteligencją adaptacyjną, głosem i agentami oraz narzędzia, które za nimi stoją." },
+    "hardware": { "label": "IoT i sprzęt", "description": "Elektronika i urządzenia połączone z siecią, do nauki i autoryzowanej diagnostyki." },
+    "creative": { "label": "Muzyka i media", "description": "Muzyka, grafika i opowieści, które nadają produktom głos." }
+  },
+  "statuses": {
+    "available": { "label": "Dostępny", "description": "Wydany i gotowy do użytku poza studiem." },
+    "in-development": { "label": "W rozwoju", "description": "Istnieje działająca wersja, aktywnie rozwijana z myślą o wydaniu." },
+    "prototype": { "label": "Prototyp", "description": "Główny mechanizm działa wewnątrz studia, ale nie jest gotowy dla użytkowników." },
+    "experimental": { "label": "Eksperyment", "description": "Kod badawczy i eksperymenty, kierunek może się zmienić." },
+    "concept": { "label": "Koncepcja", "description": "Opisany na papierze, bez publicznej wersji." },
+    "ongoing": { "label": "Ciągły", "description": "Stała praktyka, a nie pojedyncze wydanie." }
+  },
+  "categories": {
+    "interactive": { "label": "Gry i media interaktywne", "description": "Rozgrywka, narracja i prezentacja adaptacyjna." },
+    "security": { "label": "Bezpieczeństwo i symulacja", "description": "Ochrona prawdziwych obiektów i ćwiczenia w wirtualnych." },
+    "ai": { "label": "Technologia AI", "description": "Wspólna warstwa inteligencji, na której opierają się produkty studia." },
+    "hardware": { "label": "Elektronika", "description": "Fizyczne platformy do nauki i autoryzowanej diagnostyki." },
+    "learning": { "label": "Nauka i analiza", "description": "Narzędzia, które uczą, mierzą i pomagają podejmować decyzje." },
+    "creative": { "label": "Praca twórcza", "description": "Muzyka, grafika i opowieści, które nadają produktom głos." }
+  },
+  "stages": {
+    "planned": { "label": "Planowany", "description": "Opisany, nic jeszcze nie powstało." },
+    "in-development": { "label": "W budowie", "description": "Kod istnieje. Użytkownikom nic jeszcze nie udostępniono." },
+    "built": { "label": "Zbudowany", "description": "Istnieje wersja do testów. Nie została wdrożona ani opublikowana." },
+    "deployed": { "label": "Wdrożony", "description": "Działa pod publicznym adresem. Nie został jeszcze w pełni sprawdzony." },
+    "production-verified": { "label": "Sprawdzony na produkcji", "description": "Działa pod publicznym adresem i został w pełni sprawdzony." }
+  },
+  "products": {
+    "plot-armor": {
+      "tagline": "Strategiczna gra karciana o psychologii konfliktu.",
+      "summary": "Dwaj dowódcy walczą wolą, zaufaniem i wiarygodnością zamiast punktami życia. Karty manipulują, blefują i reagują z ukrycia, a ścieżka dźwiękowa podąża za napięciem każdej tury.",
+      "disciplines": ["Projektowanie gier", "Psychologia", "Dźwięk adaptacyjny", "Unreal Engine"],
+      "current": [
+        "Grywalna wersja alfa w Unreal Engine",
+        "Wola, Zaufanie, Integralność, Wiarygodność i Wpływ jako główne zasoby",
+        "Jednostki, które załamują się, gdy ich wola spadnie do zera",
+        "Ukryte reakcje i blef",
+        "Kampania roguelike z przeciwnikiem AI",
+        "Adaptacyjna muzyka bitewna w czterech zsynchronizowanych warstwach",
+        "Kwestie mówione z napisami",
+        "Automatyczne testy rozgrywki"
+      ],
+      "planned": [
+        "Wersja do zamkniętych testów z graczami",
+        "Rozszerzenie kart Cognitive Warfare",
+        "Cognitive Dice",
+        "Głębsza integracja z Resonance Engine"
+      ],
+      "editions": {
+        "Plot Armor PC": "Edycja na komputery w Unreal Engine, później także VR.",
+        "Plot Armor Mobile": "Edycja na Androida z przeciwnikiem AI działającym offline i prywatnymi pokojami online."
+      }
+    },
+    "lunaguard": {
+      "tagline": "Platforma do zarządzania ochroną oparta na cyfrowym bliźniaku obiektu.",
+      "summary": "LunaGuard zbiera zdarzenia z czujników i systemów, utrzymuje aktualny model chronionego obiektu, otwiera incydenty i rekomenduje działania. Każde polecenie zatwierdza operator.",
+      "disciplines": ["PSIM", "Cyfrowy bliźniak", "Wsparcie operatora", "Python"],
+      "current": [
+        "Odbiór zdarzeń z podłączonych systemów",
+        "Cyfrowy bliźniak stref, drzwi, kamer i czujników",
+        "Tworzenie i śledzenie incydentów",
+        "Rekomendacje oparte na regułach",
+        "Polecenia wykonywane dopiero po zgodzie operatora",
+        "Konsola operatora w przeglądarce",
+        "Pełne testy end-to-end z symulacjami Phantom Grid"
+      ],
+      "planned": [
+        "Rekomendacje z Resonance Engine",
+        "Lokalne modele AI działające w obiekcie, bez zależności od chmury",
+        "Integracja urządzeń przez MQTT, ONVIF i RTSP",
+        "Integracja z autoryzowanymi urządzeniami IoT"
+      ],
+      "editions": {}
+    },
+    "phantom-grid": {
+      "tagline": "Wirtualne obiekty do testowania systemów ochrony, zanim zetkną się z rzeczywistością.",
+      "summary": "Środowisko w Unreal Engine, które symuluje budynki, czujniki, kamery i scenariusze włamań. Wysyła do LunaGuard realistyczne zdarzenia, dzięki czemu zachowanie systemu można sprawdzić bez prawdziwego sprzętu.",
+      "disciplines": ["Symulacja", "Unreal Engine", "Projektowanie scenariuszy", "Testowanie"],
+      "current": [
+        "Obiekt demonstracyjny z drzwiami, bramami, kamerami i strefami alarmowymi",
+        "Logika alarmów, podgląd kamer i dziennik zdarzeń w symulacji",
+        "Połączenie na żywo, które wysyła symulowane zdarzenia do LunaGuard",
+        "Automatyczne testy sceny i integracji"
+      ],
+      "planned": [
+        "Biblioteka powtarzalnych scenariuszy włamań i awarii",
+        "Kolejne typy obiektów",
+        "Ocena scenariuszy na potrzeby szkolenia operatorów"
+      ],
+      "editions": {}
+    },
+    "resonance-engine": {
+      "tagline": "Adaptacyjna warstwa inteligencji studia: dostrzega, interpretuje, odpowiada.",
+      "summary": "System, który zamienia sygnały w decyzje, a decyzje w dźwięk, obraz i działanie, po czym uczy się na podstawie reakcji. Zamiast polegać na jednym modelu językowym, łączy wymienne modele AI, klasyfikatory i reguły eksperckie.",
+      "disciplines": ["Cybernetyka", "Multimodalna AI", "Dźwięk adaptacyjny", "Wsparcie decyzji"],
+      "current": ["Pierwszy demonstrator: adaptacyjny reżyser muzyki w Plot Armor"],
+      "planned": [
+        "Wspólny rdzeń percepcji, pamięci, interpretacji i decyzji",
+        "Wymienni dostawcy modeli, w tym modele lokalne",
+        "Drugi demonstrator: rekomendacje dla LunaGuard",
+        "Analiza dźwięku, obrazu i danych z czujników"
+      ],
+      "editions": {
+        "Resonance Core": "Sam silnik: sygnał na wejściu, decyzja i informacja zwrotna na wyjściu.",
+        "Resonance SDK": "Biblioteki do wbudowania Resonance w inne oprogramowanie.",
+        "Resonance Audio": "Adaptacyjna muzyka i dźwięk, które podążają za stanem sceny.",
+        "Resonance Unreal": "Wtyczka do Unreal Engine do prezentacji adaptacyjnej.",
+        "Resonance Studio": "Narzędzie do projektowania i strojenia zachowań adaptacyjnych.",
+        "Resonance Enterprise": "Wdrożenie dla organizacji, na ich własnej infrastrukturze."
+      }
+    },
+    "voice-lab": {
+      "tagline": "Głosy, narracja i dialogi dla postaci i produktów.",
+      "summary": "Warsztat do tworzenia i reżyserowania głosów syntetycznych z lokalną syntezą i rozpoznawaniem mowy. Jego pierwszym dziełem są mówione dialogi w Plot Armor.",
+      "disciplines": ["Synteza mowy", "Rozpoznawanie mowy", "Narracja"],
+      "current": ["Kwestie mówione i napisy przygotowane offline dla Plot Armor"],
+      "planned": [
+        "Samodzielna biblioteka głosów i narzędzia castingowe",
+        "Lokalna synteza mowy i transkrypcja oparta na modelu Whisper"
+      ],
+      "editions": {}
+    },
+    "ai-lab": {
+      "tagline": "Prywatne centrum dowodzenia studia do pracy programistycznej z AI.",
+      "summary": "Narzędzie wewnętrzne, które kolejkuje prace nad produktami, przydziela je agentom AI w odizolowanych środowiskach i prosi właściciela o zgodę na każdy kosztowny lub nieodwracalny krok. Używa go wyłącznie studio. Nie jest oferowane jako usługa publiczna.",
+      "disciplines": ["Orkiestracja agentów", "Proces zatwierdzania", "DevSecOps"],
+      "current": [
+        "Pierwsza wersja w trakcie przeglądu, z obiegiem zadań i odizolowanym środowiskiem wykonawczym",
+        "Automatyczne testy przechodzące w ciągłej integracji"
+      ],
+      "planned": [
+        "Mobilny panel z poleceniami głosowymi",
+        "Logi na żywo, podgląd rezultatów i prośby o zgodę",
+        "Miesięczne limity wydatków. Płatne wywołania AI są wyłączone, dopóki nie ustalono budżetu",
+        "Wyłącznie dostęp prywatny, niezależny od tej strony"
+      ],
+      "editions": {}
+    },
+    "cyberdeck-x": {
+      "tagline": "Modułowa platforma ESP32-S3 do nauki elektroniki i komunikacji.",
+      "summary": "Zestaw sprzętowy do eksperymentów z czujnikami, łącznością radiową i autoryzowaną diagnostyką sygnałów, zaprojektowany z myślą o edukacji.",
+      "disciplines": ["Systemy wbudowane", "ESP32-S3", "Edukacja"],
+      "current": [],
+      "planned": ["Modułowa konstrukcja", "Moduły do nauki komunikacji i diagnostyki"],
+      "editions": {}
+    },
+    "neurovr-biofeedback": {
+      "tagline": "Badania nad scenami VR, które reagują na sygnały fizjologiczne.",
+      "summary": "Eksperymentalne środowisko, które pokazuje dane fizjologiczne w wirtualnej rzeczywistości i dostosowuje do nich scenę. To projekt badawczy, a nie wyrób medyczny.",
+      "disciplines": ["Wirtualna rzeczywistość", "Biofeedback", "Wizualizacja danych"],
+      "current": ["Wczesny kod badawczy"],
+      "planned": ["Adaptacyjne sceny VR sterowane przez Resonance Engine"],
+      "editions": {}
+    },
+    "inglisz": {
+      "tagline": "Nauka języka z nauczycielem AI.",
+      "summary": "Platforma do nauki języków, która wykorzystuje AI do ćwiczenia rozmów i udzielania informacji zwrotnej.",
+      "disciplines": ["Edukacja", "Modele językowe"],
+      "current": [],
+      "planned": ["Ćwiczenie rozmów", "Spersonalizowane ćwiczenia"],
+      "editions": {}
+    },
+    "cyber-lab": {
+      "tagline": "Laboratorium do nauki cyberbezpieczeństwa, sieci i AI.",
+      "summary": "Praktyczne ćwiczenia z bezpieczeństwa sieci, analizy informacji i AI, przygotowane do legalnych środowisk, w których wolno trenować.",
+      "disciplines": ["Cyberbezpieczeństwo", "Sieci", "Edukacja"],
+      "current": [],
+      "planned": ["Ćwiczenia laboratoryjne z instrukcjami", "Ćwiczenia ze sprzętem CyberDeck X"],
+      "editions": {}
+    },
+    "real-estate-ai-lab": {
+      "tagline": "Analiza rynku nieruchomości i danych przestrzennych.",
+      "summary": "Narzędzia do porównywania ofert, badania danych przestrzennych i testowania modeli wyceny, które wspierają podejmowanie decyzji.",
+      "disciplines": ["Analiza danych", "Dane geoprzestrzenne", "Modele wyceny"],
+      "current": ["Wczesny kod analityczny"],
+      "planned": ["Porównywanie ofert", "Modele wyceny", "Widoki wspierające decyzje"],
+      "editions": {}
+    },
+    "creative-lab": {
+      "tagline": "Muzyka, grafika, animacja i opowieści ze studia.",
+      "summary": "Twórcza praktyka studia: muzyka, concept art, książki, animacja, figurki i modele 3D. To ona kształtuje wygląd i brzmienie każdego produktu Hauratrons.",
+      "disciplines": ["Muzyka", "Concept art", "3D", "Narracja"],
+      "current": [
+        "Autorska muzyka, w tym adaptacyjna ścieżka dźwiękowa Plot Armor",
+        "Concept art do produktów studia"
+      ],
+      "planned": ["Publiczne wydania muzyki i grafiki", "Figurki i wydruki 3D"],
+      "editions": {}
+    }
+  },
+  "releases": {
+    "plot-armor": "Grywalna wersja alfa wewnątrz studia. Graczom nie udostępniono jeszcze żadnej wersji.",
+    "plot-armor/Plot Armor PC": "Trwa scalanie prototypów w Unreal Engine. Brak publicznej wersji.",
+    "plot-armor/Plot Armor Mobile": "Ciągła integracja zbudowała pakiet testowy na Androida 10 grudnia 2026. Nie był jeszcze testowany na fizycznych telefonach i nie jest opublikowany.",
+    "lunaguard": "Prototyp przetestowany na symulowanych obiektach. Nie wdrożono go u żadnego klienta.",
+    "phantom-grid": "Prototyp symulacji używany do testowania LunaGuard. Brak publicznej wersji.",
+    "resonance-engine": "Jeden demonstrator w Plot Armor. Wspólny rdzeń jeszcze nie powstał.",
+    "voice-lab": "Kwestie mówione przygotowane dla Plot Armor. Brak samodzielnego narzędzia.",
+    "ai-lab": "Pierwsza wersja jest w trakcie przeglądu, a jej automatyczne testy przeszły w ciągłej integracji 10 grudnia 2026. Używana tylko wewnątrz studia, nie jest oferowana publicznie.",
+    "cyberdeck-x": "Tylko koncepcja. Sprzęt nie został zbudowany.",
+    "neurovr-biofeedback": "Wczesny kod badawczy. To nie jest wyrób medyczny.",
+    "inglisz": "Tylko koncepcja.",
+    "cyber-lab": "Tylko koncepcja.",
+    "real-estate-ai-lab": "Wczesny kod analityczny. Brak narzędzia dla użytkowników.",
+    "creative-lab": "Muzyka i grafika tworzone dla produktów studia. Brak publicznego wydania."
+  }
+}

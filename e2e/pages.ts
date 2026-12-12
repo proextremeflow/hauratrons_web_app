@@ -1,25 +1,7 @@
-/** Every public page, with the language it must be served in. */
-export const pages: ReadonlyArray<{ path: string; lang: "en" | "pl" }> = [
-  { path: "/", lang: "en" },
-  { path: "/products", lang: "en" },
-  { path: "/products/plot-armor", lang: "en" },
-  { path: "/products/ai-lab", lang: "en" },
-  { path: "/games", lang: "en" },
-  { path: "/software", lang: "en" },
-  { path: "/hardware", lang: "en" },
-  { path: "/status", lang: "en" },
-  { path: "/web-apps", lang: "en" },
-  { path: "/ai-laboratory", lang: "en" },
-  { path: "/plugins", lang: "en" },
-  { path: "/media", lang: "en" },
-  { path: "/documentation", lang: "en" },
-  { path: "/devlog", lang: "en" },
-  { path: "/roadmap", lang: "en" },
-  { path: "/about", lang: "en" },
-  { path: "/security", lang: "en" },
-  { path: "/privacy", lang: "en" },
-  { path: "/contact", lang: "en" },
-  { path: "/pl", lang: "pl" },
-  { path: "/pl/prywatnosc", lang: "pl" },
-  { path: "/pl/kontakt", lang: "pl" },
-];
+import { locales, type Locale } from "../src/i18n/config";
+import { allPaths, localizePath } from "../src/i18n/routes";
+
+/** Every public page in every language: the same list the site is built from. */
+export const pages: ReadonlyArray<{ path: string; lang: Locale }> = locales.flatMap((lang) =>
+  allPaths.map((path) => ({ path: localizePath(path, lang), lang })),
+);

@@ -33,7 +33,7 @@ export const releases: Release[] = [
     edition: "Plot Armor Mobile",
     stage: "built",
     evidence:
-      "Continuous integration produced a debug Android package on 2026-12-10. Tests on physical phones have not been done, and the package is not published.",
+      "Continuous integration produced a debug Android package on 10 December 2026. Tests on physical phones have not been done, and the package is not published.",
     checkedOn: "2026-12-11",
   },
   {
@@ -64,8 +64,8 @@ export const releases: Release[] = [
     product: "ai-lab",
     stage: "in-development",
     evidence:
-      "First version is under review; its automated tests passed in continuous integration on 2026-12-10. Not merged and not deployed.",
-    checkedOn: "2026-12-11",
+      "First version is under review; its automated tests passed in continuous integration on 10 December 2026. Used inside the studio only, not offered to the public.",
+    checkedOn: "2026-12-12",
   },
   {
     product: "cyberdeck-x",

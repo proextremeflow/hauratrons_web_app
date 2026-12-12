@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { products } from "./products";
+import { getContent } from "@/i18n/content";
 import { compareProducts } from "./catalog-comparison";
+
+const { products } = getContent("en");
 
 describe("catalog comparison", () => {
   it("preserves selection order and drops duplicates and unknown slugs", () => {

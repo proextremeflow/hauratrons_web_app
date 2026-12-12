@@ -1,0 +1,308 @@
+{
+  "common": {
+    "skipToContent": "Przejdź do treści",
+    "homeLabel": "Hauratrons Interactive A.I. Studio, strona główna",
+    "everythingConnected": "Wszystko jest połączone."
+  },
+  "header": {
+    "primary": "Główna",
+    "allSections": "Wszystkie działy",
+    "close": "Zamknij",
+    "language": "Język: {language}. Zmień język",
+    "languages": "Wybierz język"
+  },
+  "footer": {
+    "studio": "Studio",
+    "products": "Produkty",
+    "studioNav": "Stopka: studio",
+    "productsNav": "Stopka: produkty",
+    "languages": "Języki"
+  },
+  "home": {
+    "descriptor": "Interactive A.I. Studio",
+    "explore": "Poznaj produkty",
+    "seeRoadmap": "Zobacz plan rozwoju",
+    "philosophy": [
+      "Gra, platforma bezpieczeństwa i wirtualny obiekt testowy wyglądają na zupełnie różne zajęcia. W Hauratrons to instrumenty tej samej praktyki: systemy, które dostrzegają, co się dzieje, interpretują to i odpowiadają.",
+      "Każdy produkt jest samodzielny, ma własny kod i własnych użytkowników. Łączy je Resonance Engine, czyli wspólna warstwa inteligencji, oraz sposób pracy: kontrolę zachowuje człowiek, a każde zdanie o produkcie odpowiada temu, co naprawdę działa."
+    ],
+    "areas": "Działy studia",
+    "releaseStatus": "Status wydań wszystkich produktów",
+    "studioArea": "Studio",
+    "studioAreaText": "Kto to tworzy i według jakich zasad.",
+    "connected": "Wszystko jest połączone",
+    "connectedText": "Najważniejsze produkty i powiązania między nimi.",
+    "fields": "Obszary pracy",
+    "fieldsText": "Dziedziny, które łączy studio. Większość produktów korzysta z kilku naraz.",
+    "also": "Co jeszcze powstaje w studiu",
+    "openCatalog": "Otwórz pełny katalog",
+    "registerCaption": "Pozostałe produkty studia i ich status",
+    "howItWorks": "Jak pracuje studio",
+    "moreAbout": "Więcej o studiu"
+  },
+  "map": {
+    "music": "Muzyka adaptacyjna, działa dziś",
+    "recommendations": "Rekomendacje dla operatora, planowane",
+    "events": "Symulowane zdarzenia, działa dziś",
+    "legend": "Linie ciągłe oznaczają połączenia, które już istnieją. Linie przerywane są planowane.",
+    "today": "(istnieje dziś)",
+    "planned": "(planowane)"
+  },
+  "about": {
+    "title": "O studiu",
+    "markAlt": "Znak Hauratrons",
+    "mark": "Znak",
+    "markText": [
+      "W sześciokącie stoją dwa filary. Nie dotykają się bezpośrednio: spotykają się w jednym węźle pośrodku.",
+      "Tak zbudowane jest studio. Produkty to niezależne filary, każdy z własnym kodem i celem. Łączy je wyłącznie wspólna technologia o określonym interfejsie, Resonance Engine, którą symbolizuje węzeł."
+    ],
+    "principles": "Zasady",
+    "disciplines": "Dziedziny",
+    "disciplinesText": "Inżynieria oprogramowania, badania nad AI, media interaktywne i sprzęt pod jednym dachem. Sens tkwi w połączeniach: psychologia kształtuje grę karcianą, technologia gier pozwala przećwiczyć system bezpieczeństwa, a muzyka pokazuje, co „myśli” AI.",
+    "see": "Zobacz, co tworzy studio"
+  },
+  "aiLaboratory": {
+    "title": "Laboratorium AI",
+    "description": "Badania Hauratrons nad inteligencją adaptacyjną, głosem, danymi i sygnałami fizjologicznymi.",
+    "lead": "Badania, na których opierają się produkty studia: inteligencja adaptacyjna, głosy syntetyczne, analiza danych i biofeedback. W centrum tych prac jest <link>Resonance Engine</link>.",
+    "method": "Jak działa laboratorium",
+    "methods": [
+      { "title": "Kilka umysłów, nie jeden", "body": "Modele językowe, klasyfikatory i reguły eksperckie robią to, w czym są dobre. Resonance Engine decyduje, którego z nich zapytać i na ile mu zaufać." },
+      { "title": "Domyślnie lokalnie", "body": "Gdzie to możliwe, modele działają na sprzęcie studia. Dzięki temu dane pozostają prywatne, a zachowanie systemu da się odtworzyć." },
+      { "title": "Zatwierdza człowiek", "body": "Agenci pracują w odizolowanych środowiskach i proponują zmiany. Wydatki, wydania i wszystko, czego nie da się cofnąć, czeka na zgodę właściciela." },
+      { "title": "Porównanie z rzeczywistością", "body": "Model zastępuje regułę dopiero wtedy, gdy wypada lepiej na tych samych zarejestrowanych scenariuszach. Do tego czasu reguły zostają." }
+    ],
+    "projects": "Projekty laboratorium",
+    "private": "Narzędzia prywatne pozostają prywatne",
+    "privateText": "Centrum dowodzenia studia i jego agenci AI nie działają na tej stronie i nie da się do nich stąd dostać. Strona służy tylko do czytania: nie ma logowania, kont ani możliwości uruchamiania czy sterowania agentami."
+  },
+  "devlog": {
+    "title": "Dziennik prac",
+    "description": "Notatki z warsztatu Hauratrons.",
+    "lead": "Krótkie notatki o tym, co zmieniło się w studiu. Najnowsze na górze."
+  },
+  "documentation": {
+    "title": "Dokumentacja",
+    "description": "Jak Hauratrons dokumentuje swoje produkty i gdzie szukać dokumentacji.",
+    "lead": "Dokumentacja dla użytkowników i programistów ukazuje się razem z pierwszym publicznym wydaniem produktu. Do tego czasu <link>strony produktów</link> opisują, co każdy z nich potrafi już dziś.",
+    "standard": "Standard dokumentacji",
+    "rules": [
+      { "title": "Dokumentacja mieszka razem z kodem", "body": "Każdy produkt dokumentuje się we własnym repozytorium: jak go uruchomić, jak przetestować, jak jest zbudowany i co się zmieniło." },
+      { "title": "Status jest podany wprost", "body": "Każdy dokument oddziela to, co potwierdzone w kodzie, co zgłoszone, co planowane i co jeszcze niesprawdzone." },
+      { "title": "Interfejsy to umowy", "body": "Tam, gdzie produkty komunikują się ze sobą, interfejs jest zapisany jako wersjonowany schemat. Odpowiada za niego produkt, który go udostępnia." }
+    ]
+  },
+  "games": {
+    "title": "Gry",
+    "lead": "Każda edycja pokazuje, jak daleko zaszły prace. Niczego nie można jeszcze publicznie pobrać ani w nic zagrać.",
+    "list": "Gry studia"
+  },
+  "software": {
+    "title": "Oprogramowanie",
+    "lead": "Każdy produkt ma podany etap wydania i jego uzasadnienie. Żaden nie jest jeszcze oferowany jako usługa publiczna.",
+    "list": "Oprogramowanie studia"
+  },
+  "hardware": {
+    "title": "IoT i sprzęt",
+    "lead": "Prace nad sprzętem są na etapie koncepcji. Urządzenia projektujemy z myślą o nauce i o diagnostyce sprzętu, do którego testowania użytkownik ma uprawnienia.",
+    "list": "Sprzęt studia"
+  },
+  "media": {
+    "title": "Muzyka i media",
+    "description": "Muzyka, grafika i opowieści z Hauratrons Creative Lab.",
+    "lead": "To, co powstaje w <link>Creative Lab</link>. Pierwsze publiczne utwory i prace ukażą się razem z testami Plot Armor i trafią na tę stronę.",
+    "formatsLabel": "Formy twórczości",
+    "formats": [
+      { "title": "Muzyka", "body": "Autorskie ścieżki dźwiękowe, w tym adaptacyjna muzyka bitewna z Plot Armor: cztery warstwy, które narastają i cichną wraz z napięciem rozgrywki." },
+      { "title": "Concept art", "body": "Szkice ołówkiem, projekty postaci i rozwój wizualny gier oraz produktów studia." },
+      { "title": "Opowieści", "body": "Światy narracyjne, książki i udźwiękowione dialogi postaci z gier." },
+      { "title": "Przedmioty", "body": "Figurki, miniatury i modele 3D, od cyfrowej rzeźby po gotowy wydruk." }
+    ],
+    "list": "Projekty twórcze"
+  },
+  "plugins": {
+    "title": "Wtyczki",
+    "description": "Wtyczki do silników gier i audio oparte na technologii Hauratrons.",
+    "lead": "Technologia studia w formie dostępnej dla innych twórców. Żadna wtyczka nie została jeszcze wydana: system muzyki adaptacyjnej, z którego powstaną, działa na razie wewnątrz Plot Armor i zostanie wydzielony, gdy się tam sprawdzi.",
+    "list": "Planowane wtyczki"
+  },
+  "webApps": {
+    "title": "Aplikacje webowe",
+    "description": "Produkty Hauratrons, które działają w przeglądarce.",
+    "lead": "Produkty działające w przeglądarce: konsole operatorskie, platformy edukacyjne i narzędzia analityczne. Ten portal jest jednym z nich. W przyszłości zyska prywatne Mission Control do prowadzenia studia.",
+    "list": "Aplikacje webowe"
+  },
+  "products": {
+    "title": "Produkty",
+    "description": "Katalog produktów Hauratrons: gry, bezpieczeństwo i symulacja, technologia AI, elektronika, narzędzia edukacyjne i praca twórcza, każdy z rzeczywistym statusem.",
+    "lead": "Każdy produkt to niezależny projekt z własnym kodem i cyklem wydań. Przy każdym podajemy rzeczywisty etap rozwoju: to, co opisane jako istniejące, działa już dziś, a cała reszta jest oznaczona jako planowana."
+  },
+  "product": {
+    "breadcrumb": "Ścieżka nawigacji",
+    "current": "Co istnieje dziś",
+    "noBuild": "Nie ma jeszcze publicznej wersji. {name} to na razie koncepcja. Plan poniżej pokazuje, dokąd zmierza.",
+    "planned": "Planowane",
+    "plannedNote": "Jeszcze nie powstało. Kolejność i zakres mogą się zmienić.",
+    "family": "Rodzina produktów",
+    "status": "Status",
+    "release": "Wydanie",
+    "disciplines": "Dziedziny",
+    "worksWith": "Współpracuje z",
+    "partOf": "Część rodziny {name}",
+    "emptyArea": "W tym dziale nie ma jeszcze żadnych pozycji.",
+    "checked": "Sprawdzono {date}",
+    "open": "Otwórz {host}",
+    "noAddress": "Brak publicznego adresu",
+    "releasePrefix": "Wydanie:"
+  },
+  "register": {
+    "product": "Produkt",
+    "what": "Co to jest",
+    "field": "Obszar",
+    "status": "Status"
+  },
+  "comparison": {
+    "title": "Porównaj produkty",
+    "intro": "Wybierz do trzech produktów. Porównasz ich przeznaczenie, obecne możliwości i plany, a nie szacunkową ocenę gotowości.",
+    "slot": "Produkt {n}",
+    "select": "Wybierz produkt",
+    "selected": "Wybrane do porównania: {n} z 3",
+    "clear": "Wyczyść porównanie",
+    "atLeastTwo": "Wybierz co najmniej dwa produkty do porównania.",
+    "list": "Porównanie produktów",
+    "current": "Obecne możliwości",
+    "noCurrent": "Brak obecnych możliwości.",
+    "planned": "Planowane możliwości",
+    "noPlanned": "Brak planowanych możliwości."
+  },
+  "explorer": {
+    "title": "Przeszukaj katalog",
+    "intro": "Szukaj w opisach produktów, dziedzinach i planowanych funkcjach. Filtruj według obszaru lub statusu prac.",
+    "form": "Filtry produktów",
+    "search": "Szukaj produktów",
+    "placeholder": "np. cyfrowy bliźniak, muzyka",
+    "field": "Obszar",
+    "allFields": "Wszystkie obszary",
+    "status": "Status prac",
+    "allStatuses": "Wszystkie statusy",
+    "count": "Produkty: {n} z {total}",
+    "clear": "Wyczyść filtry",
+    "emptyTitle": "Brak pasujących produktów",
+    "emptyText": "Wpisz krótsze hasło albo wyczyść filtry."
+  },
+  "roadmap": {
+    "title": "Plan rozwoju",
+    "description": "Do czego dąży studio Hauratrons, etap po etapie.",
+    "lead": "Studio pracuje etapami. Daty to zamiary, a nie obietnice: etap kończy się wtedy, gdy osiągnie swoje cele, a nie wtedy, gdy wskazuje na to kalendarz.",
+    "states": { "active": "Obecny etap", "next": "Następny", "later": "Później" }
+  },
+  "security": {
+    "title": "Bezpieczeństwo",
+    "description": "Jak Hauratrons dba o bezpieczeństwo, dane i AI w swoich produktach oraz na tej stronie.",
+    "lead": "Niektóre produkty Hauratrons chronią prawdziwe miejsca lub przetwarzają wrażliwe sygnały. Oto zobowiązania, na których je budujemy.",
+    "commitmentsTitle": "Zobowiązania",
+    "commitments": [
+      { "title": "Decyduje operator", "body": "W LunaGuard AI i reguły tylko rekomendują. Każde polecenie, które wpływa na prawdziwy obiekt, wymaga zgody człowieka, a każda zgoda jest zapisywana." },
+      { "title": "Systemy ochrony z dala od publicznego internetu", "body": "Platformy ochrony obiektów działają w sieci klienta. Jeśli potrzebny jest dostęp zdalny, odbywa się przez prywatny, szyfrowany kanał." },
+      { "title": "Dane zostają tam, gdzie powstały", "body": "Modele AI działają lokalnie wszędzie, gdzie to możliwe. Nagrania, dane z czujników i dane głosowe nie trafiają do zewnętrznych usług bez świadomej decyzji." },
+      { "title": "Tylko urządzenia i testy, na które jest zgoda", "body": "Integracja urządzeń, diagnostyka sygnałów i ćwiczenia z bezpieczeństwa dotyczą sprzętu i sieci, które należą do użytkownika albo które wolno mu testować." },
+      { "title": "Badania to nie medycyna", "body": "NeuroVR Biofeedback to projekt badawczy. Nie jest wyrobem medycznym, niczego nie diagnozuje i nie leczy." }
+    ],
+    "websiteTitle": "Ta strona",
+    "website": [
+      "Strona jest statyczna i nie zbiera danych osobowych. Nie ustawia śledzących plików cookie i nie ma kont użytkowników.",
+      "Prywatny panel studia nie jest częścią strony publicznej i będzie dostępny wyłącznie po prawdziwym uwierzytelnieniu.",
+      "Haseł i kluczy nigdy nie przechowujemy w repozytorium."
+    ],
+    "reportTitle": "Zgłaszanie podatności",
+    "report": "Osobny kontakt do spraw bezpieczeństwa pojawi się tutaj razem z pierwszym publicznym wydaniem produktu. Do tego czasu żaden produkt Hauratrons nie jest oferowany do użytku produkcyjnego."
+  },
+  "status": {
+    "title": "Status wydań",
+    "description": "Na jakim etapie jest każdy produkt Hauratrons: planowany, w budowie, zbudowany, wdrożony czy sprawdzony na produkcji.",
+    "lead": "Jedna lista wszystkiego, co tworzy studio, z informacją, czy można z tego już korzystać. Produkt przechodzi na kolejny etap tylko wtedy, gdy są na to dowody, a data mówi, kiedy ostatnio je sprawdzono.",
+    "stages": "Co oznaczają etapy",
+    "every": "Wszystkie produkty i edycje",
+    "caption": "Etap wydania każdego produktu i każdej edycji",
+    "product": "Produkt",
+    "stage": "Etap",
+    "evidence": "Podstawa",
+    "checked": "Sprawdzono"
+  },
+  "notFound": {
+    "title": "Ta strona nie istnieje",
+    "text": "Adres może zawierać literówkę albo strona została przeniesiona. W katalogu produktów znajdziesz wszystko, co publikuje studio.",
+    "catalog": "Otwórz katalog",
+    "home": "Przejdź na stronę główną"
+  },
+  "privacy": {
+    "title": "Prywatność",
+    "lead": "Ta strona nie zbiera od odwiedzających danych osobowych poza tym, co musi przetworzyć każdy serwer WWW, żeby wyświetlić stronę. Poniżej wyjaśniamy, co to jest.",
+    "updated": "Ostatnia aktualizacja: 12 grudnia 2026",
+    "sections": [
+      {
+        "id": "not-done",
+        "title": "Czego ta strona nie robi",
+        "paragraphs": [],
+        "items": [
+          "Nie ma kont użytkowników ani logowania.",
+          "Nie ma formularzy zbierających dane.",
+          "Nie ustawia plików cookie. Wybrany język jest częścią adresu strony i nigdzie go nie zapisujemy.",
+          "Nie używa analityki, reklam ani skryptów śledzących.",
+          "Nie ładuje czcionek, skryptów ani treści z innych serwisów. Czcionki pochodzą z tej strony."
+        ]
+      },
+      {
+        "id": "server-logs",
+        "title": "Co zapisuje serwer",
+        "paragraphs": [
+          "Jak każdy serwer WWW, serwer udostępniający tę stronę zapisuje dane techniczne o każdym żądaniu: adres IP, datę i godzinę, żądany adres, kod odpowiedzi oraz przeglądarkę i system operacyjny zgłaszane przez przeglądarkę. Dane służą do utrzymania i ochrony strony, na przykład do wykrywania nadużyć i awarii. Nie łączymy ich z innymi danymi i nie używamy ich do identyfikowania odwiedzających.",
+          "Podstawą prawną jest prawnie uzasadniony interes studia w prowadzeniu bezpiecznej strony (art. 6 ust. 1 lit. f RODO)."
+        ],
+        "items": []
+      },
+      {
+        "id": "retention",
+        "title": "Jak długo przechowujemy dzienniki",
+        "paragraphs": ["Dzienniki przechowujemy tylko tak długo, jak jest to potrzebne do zapewnienia bezpieczeństwa i działania strony."],
+        "items": []
+      },
+      {
+        "id": "controller",
+        "title": "Kto odpowiada za stronę",
+        "paragraphs": ["Za tę stronę odpowiada Hauratrons Interactive A.I. Studio. Pełne dane prawne i adres korespondencyjny nie zostały jeszcze opublikowane. Pojawią się tutaj."],
+        "items": []
+      },
+      {
+        "id": "hosting",
+        "title": "Hosting",
+        "paragraphs": ["Strona działa na wynajętym serwerze wirtualnym. Nazwę dostawcy i lokalizację serwera podamy tutaj."],
+        "items": []
+      },
+      {
+        "id": "rights",
+        "title": "Twoje prawa",
+        "paragraphs": ["Zgodnie z RODO możesz żądać dostępu do danych osobowych, które o Tobie przetwarzamy, ich sprostowania lub usunięcia oraz ograniczenia przetwarzania, a także możesz wnieść sprzeciw. Masz też prawo wnieść skargę do organu nadzorczego. W Polsce jest nim Prezes Urzędu Ochrony Danych Osobowych (UODO)."],
+        "items": []
+      },
+      {
+        "id": "changes",
+        "title": "Zmiany",
+        "paragraphs": ["Jeśli zmiana strony wpłynie na tę informację, zaktualizujemy tę stronę i datę powyżej."],
+        "items": []
+      }
+    ],
+    "contactLink": "Jak skontaktować się ze studiem"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "lead": "Studio nie prowadzi formularza kontaktowego, więc ta strona nie zbiera żadnych danych z wiadomości.",
+    "emailLabel": "E-mail",
+    "emailPending": "Publiczny adres kontaktowy nie został jeszcze opublikowany. Pojawi się tutaj.",
+    "securityHeading": "Zgłoszenia dotyczące bezpieczeństwa",
+    "securityBody": "Osobny kontakt do spraw bezpieczeństwa opublikujemy na stronie Bezpieczeństwo razem z pierwszym publicznym wydaniem produktu.",
+    "securityLink": "Bezpieczeństwo",
+    "privacyHeading": "Prywatność",
+    "privacyLink": "Co ta strona zbiera, a czego nie"
+  }
+}

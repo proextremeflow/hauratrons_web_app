@@ -32,13 +32,20 @@ test.describe("narrow screens (320 px wide)", () => {
   test.use({ viewport: { width: 320, height: 640 } });
 
   for (const { path } of pages) {
-    test(`${path} has no horizontal overflow`, async ({ page, isMobile }) => {
+    test(`${path} has no horizontal overflow and no broken word in the title`, async ({ page, isMobile }) => {
       test.skip(isMobile, "the narrow viewport is checked once, on the desktop project");
       await page.goto(path);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(overflow).toBeLessThanOrEqual(0);
+      // `overflow-wrap` would hide a title word that is too long by cutting it.
+      const tooLong = await page.locator("h1").evaluate((title) => {
+        title.style.overflowWrap = "normal";
+        title.style.hyphens = "manual";
+        return title.scrollWidth - title.clientWidth;
+      });
+      expect(tooLong).toBeLessThanOrEqual(0);
     });
   }
 });

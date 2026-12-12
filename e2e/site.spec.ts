@@ -1,14 +1,32 @@
 import { expect, test } from "@playwright/test";
+import { knownPath, splitPath } from "../src/i18n/routes";
 import { pages } from "./pages";
 
 test.describe("pages", () => {
   for (const { path, lang } of pages) {
     test(`${path} renders in ${lang}`, async ({ page }) => {
-      const response = await page.goto(path);
+      const problems: string[] = [];
+      page.on("console", (message) => {
+        if (message.type() === "error" || message.type() === "warning") problems.push(message.text());
+      });
+      page.on("pageerror", (error) => problems.push(error.message));
+      const response = await page.goto(path, { waitUntil: "networkidle" });
       expect(response?.status()).toBe(200);
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(page.locator("h1")).toHaveCount(1);
       expect((await page.title()).trim().length).toBeGreaterThan(0);
+      // One canonical address, and links to the page in all languages.
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+      expect(new URL(canonical!).pathname).toBe(path);
+      await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(5);
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical!);
+      // Every internal link stays in the language of the page, except the language links.
+      const hrefs = await page
+        .locator('a[href^="/"]:not([hreflang])')
+        .evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
+      for (const href of hrefs) expect(knownPath(href.split("#")[0]), href).not.toBeNull();
+      for (const href of hrefs) expect(splitPath(href.split("#")[0]).locale, href).toBe(lang);
+      expect(problems).toEqual([]);
     });
   }
 });
@@ -20,6 +38,30 @@ test.describe("unknown routes", () => {
       expect(response.status()).toBe(404);
     });
   }
+
+  for (const [path, lang, title] of [
+    ["/nope", "en", "This page does not exist"],
+    ["/pl/nope", "pl", "Ta strona nie istnieje"],
+    ["/de/products/nope", "de", "Diese Seite gibt es nicht"],
+    ["/es/nope", "es", "Esta página no existe"],
+  ] as const) {
+    test(`${path} explains itself in ${lang}`, async ({ page }) => {
+      const problems: string[] = [];
+      page.on("pageerror", (error) => problems.push(error.message));
+      const response = await page.goto(path, { waitUntil: "networkidle" });
+      expect(response?.status()).toBe(404);
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+      await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
+      expect(problems).toEqual([]);
+    });
+  }
+});
+
+test("addresses with the prefix of the default language lead to the plain ones", async ({ request }) => {
+  const response = await request.get("/en/products", { maxRedirects: 0 });
+  expect(response.status()).toBe(308);
+  expect(new URL(response.headers().location, "http://x").pathname).toBe("/products");
 });
 
 test("health endpoint reports status and version, uncached", async ({ request }) => {
@@ -41,7 +83,7 @@ test("security headers are present and the framework is not advertised", async (
 });
 
 test.describe("privacy claims made on the privacy page", () => {
-  const sample = ["/", "/products", "/products/plot-armor", "/privacy", "/contact", "/pl", "/pl/prywatnosc"];
+  const sample = ["/", "/products", "/products/plot-armor", "/privacy", "/contact", "/pl", "/de/privacy", "/es/products"];
   for (const path of sample) {
     test(`${path} loads nothing from other origins and sets no cookies`, async ({ page, baseURL }) => {
       const origins = new Set<string>();
@@ -56,33 +98,15 @@ test.describe("privacy claims made on the privacy page", () => {
   }
 });
 
-test("the language switcher moves between English and Polish", async ({ page }) => {
-  await page.goto("/privacy");
-  await page.getByRole("link", { name: "Polski" }).first().click();
-  await expect(page).toHaveURL(/\/pl\/prywatnosc$/);
-  await expect(page.locator("html")).toHaveAttribute("lang", "pl");
-});
-
-test("the Polish switcher leads back to the matching English page", async ({ page }) => {
-  await page.goto("/pl/kontakt");
-  await page.getByRole("link", { name: "English" }).first().click();
-  await expect(page).toHaveURL(/\/contact$/);
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-});
-
-test("a page without a translation switches to the Polish home page", async ({ page }) => {
-  await page.goto("/roadmap");
-  await page.getByRole("link", { name: "Polski" }).first().click();
-  await expect(page).toHaveURL(/\/pl$/);
-});
-
 test("robots.txt and sitemap.xml are served", async ({ request }) => {
   const robots = await request.get("/robots.txt");
   expect(robots.status()).toBe(200);
   expect(await robots.text()).toContain("Disallow: /mission-control");
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);
-  expect(await sitemap.text()).toContain('hreflang="pl"');
+  const text = await sitemap.text();
+  for (const lang of ["en", "pl", "de", "es", "x-default"]) expect(text).toContain(`hreflang="${lang}"`);
+  expect(text.match(/<loc>/g)).toHaveLength(pages.length);
 });
 
 test("Mission Control is not routable", async ({ request }) => {

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { PageIntro } from "@/components/layout/page-intro";
-import { routes, type Locale } from "@/i18n/config";
-import { messages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { localizePath } from "@/i18n/routes";
 import { contactEmail } from "@/lib/contact";
 
 /**
@@ -9,7 +10,7 @@ import { contactEmail } from "@/lib/contact";
  * data. The address appears only when NEXT_PUBLIC_CONTACT_EMAIL is set.
  */
 export function ContactContent({ locale }: { locale: Locale }) {
-  const t = messages[locale].contact;
+  const t = getDictionary(locale).contact;
   const email = contactEmail();
 
   return (
@@ -42,7 +43,7 @@ export function ContactContent({ locale }: { locale: Locale }) {
         <div className="prose-measure space-y-4 text-ivory-soft">
           <p>{t.securityBody}</p>
           <p>
-            <Link href="/security" className="link-quiet hover:text-ivory">
+            <Link href={localizePath("/security", locale)} className="link-quiet hover:text-ivory">
               {t.securityLink}
             </Link>
           </p>
@@ -56,7 +57,7 @@ export function ContactContent({ locale }: { locale: Locale }) {
           {t.privacyHeading}
         </h2>
         <p className="prose-measure text-ivory-soft">
-          <Link href={routes[locale].privacy} className="link-quiet hover:text-ivory">
+          <Link href={localizePath("/privacy", locale)} className="link-quiet hover:text-ivory">
             {t.privacyLink}
           </Link>
         </p>

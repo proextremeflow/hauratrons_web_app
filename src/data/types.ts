@@ -66,6 +66,8 @@ export type RoadmapPhase = {
 };
 
 export type DevlogEntry = {
+  /** Stable key for translations. */
+  id: string;
   date: string; // ISO yyyy-mm-dd
   title: string;
   product?: string; // product slug

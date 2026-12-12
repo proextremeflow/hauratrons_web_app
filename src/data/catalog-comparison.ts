@@ -1,7 +1,7 @@
 import type { Product } from "./types";
 
 /** Preserve selection order; do not compare a product with itself. */
-export function compareProducts(items: readonly Product[], slugs: readonly string[]): Product[] {
+export function compareProducts<T extends Pick<Product, "slug">>(items: readonly T[], slugs: readonly string[]): T[] {
   const index = new Map(items.map((item) => [item.slug, item]));
   return [...new Set(slugs)]
     .flatMap((slug) => {

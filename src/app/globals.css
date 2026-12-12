@@ -87,6 +87,9 @@
   h2,
   h3 {
     text-wrap: balance;
+    /* German compounds are longer than a phone is wide. */
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   p {

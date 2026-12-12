@@ -1,0 +1,30 @@
+# Portal on a single VPS behind the shared Caddy reverse proxy (external "hauratrons-edge" network).
+# Usage (from the repository root):  docker compose -f deploy/docker-compose.yml up -d --build
+name: hauratrons-portal
+
+services:
+  web:
+    build:
+      context: ..
+      args:
+        NEXT_PUBLIC_SITE_URL: ${PORTAL_URL:-https://hauratrons.51-161-178-207.sslip.io}
+    image: hauratrons-portal:1
+    restart: unless-stopped
+    environment:
+      MISSION_CONTROL_ENABLED: "false"
+    networks:
+      edge:
+        aliases: [hauratrons-portal]
+    mem_limit: 256m
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+
+networks:
+  edge:
+    name: hauratrons-edge
+    external: true

@@ -1,0 +1,9 @@
+# Portal site for the shared Caddy edge. Copy into the edge "sites/" folder and reload Caddy.
+hauratrons.51-161-178-207.sslip.io {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	reverse_proxy hauratrons-portal:3000
+}

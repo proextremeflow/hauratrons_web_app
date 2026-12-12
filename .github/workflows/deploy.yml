@@ -1,0 +1,154 @@
+name: deploy
+
+# Manual only. Builds the image for one environment from main, pushes it to the
+# GitHub Container Registry and deploys it to the server over SSH.
+#
+# Nothing here runs on push or on a schedule. Approval is enforced twice:
+#   1. the `guard` job only lets the repository owner start it, from main, and
+#      only after the environment name was typed again;
+#   2. the `production` environment must list the owner as a required reviewer
+#      (repository settings > Environments). The workflow cannot set that
+#      itself, so it is an owner action: see docs/DEPLOYMENT.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        type: choice
+        options: [staging, production]
+        required: true
+      confirm:
+        description: Type the environment name again to confirm
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    env:
+      ENVIRONMENT: ${{ inputs.environment }}
+      CONFIRM: ${{ inputs.confirm }}
+      ACTOR: ${{ github.actor }}
+      OWNER: ${{ github.repository_owner }}
+      REF: ${{ github.ref }}
+      SHA: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Only the owner may deploy, only from main, only when confirmed
+        run: |
+          [ "$ACTOR" = "$OWNER" ] || { echo "only $OWNER may run this workflow"; exit 1; }
+          [ "$REF" = "refs/heads/main" ] || { echo "deploy runs from main only (got $REF)"; exit 1; }
+          [ "$CONFIRM" = "$ENVIRONMENT" ] || { echo "confirmation does not match the environment"; exit 1; }
+      - name: Require a successful ci run for this exact commit
+        run: |
+          n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$SHA" \
+                --status success --json databaseId --jq 'length')
+          [ "$n" -ge 1 ] || { echo "no successful ci run for $SHA"; exit 1; }
+
+  release:
+    name: build, push and deploy
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Required reviewers configured on this environment pause the job here.
+    environment: ${{ inputs.environment }}
+    permissions:
+      contents: read
+      packages: write
+    env:
+      ENVIRONMENT: ${{ inputs.environment }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the environment is configured
+        run: |
+          for name in SITE_URL DEPLOY_HOST DEPLOY_USER DEPLOY_PATH; do
+            eval "value=\${$name}"
+            [ -n "$value" ] || { echo "environment variable $name is not set for $ENVIRONMENT"; exit 1; }
+          done
+
+      - name: Work out image name and version
+        run: |
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+          echo "VERSION=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # NEXT_PUBLIC_* values are inlined at build time, so the image is specific
+      # to its environment and carries the environment in its tag.
+      - name: Build and push
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ env.IMAGE }}:${{ env.VERSION }}-${{ inputs.environment }}
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ vars.SITE_URL }}
+            NEXT_PUBLIC_CONTACT_EMAIL=${{ vars.CONTACT_EMAIL }}
+            APP_VERSION=${{ env.VERSION }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Upload deploy files
+        run: |
+          tar -C deploy --exclude='.env*' -cz . | ssh -i ~/.ssh/deploy_key \
+            -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "mkdir -p '$DEPLOY_PATH/deploy' && tar -xz -C '$DEPLOY_PATH/deploy'"
+
+      # deploy.sh pulls the image by digest, waits for /api/health to report this
+      # version and restores the previous release if it does not.
+      - name: Deploy
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "cd '$DEPLOY_PATH' && sh deploy/deploy.sh 'deploy/.env.$ENVIRONMENT' '$IMAGE@$DIGEST' '$VERSION'"
+
+      - name: Verify from outside
+        run: |
+          for _ in $(seq 1 15); do
+            body=$(curl -fsS --max-time 10 "$SITE_URL/api/health" || true)
+            case "$body" in *"\"version\":\"$VERSION\""*) echo "live: $body"; exit 0 ;; esac
+            sleep 4
+          done
+          echo "$SITE_URL did not report version $VERSION"; exit 1
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

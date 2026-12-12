@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AreaView } from "@/components/areas/area-view";
 import { PageIntro } from "@/components/layout/page-intro";
 
 export const metadata: Metadata = {
-  title: "Media",
+  title: "Music and media",
   description: "Music, art and stories from the Hauratrons Creative Lab.",
 };
 
@@ -30,7 +31,7 @@ export default function MediaPage() {
   return (
     <>
       <PageIntro
-        title="Media"
+        title="Music and media"
         lead={
           <p>
             The output of the{" "}
@@ -52,6 +53,7 @@ export default function MediaPage() {
           ))}
         </ul>
       </section>
+      <AreaView area="creative" label="Creative projects" />
     </>
   );
 }

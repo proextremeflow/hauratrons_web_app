@@ -41,6 +41,8 @@ export type Product = {
   /** Two or three sentences for cards and meta descriptions. */
   summary: string;
   category: ProductCategory;
+  /** The portal area the product is presented in. */
+  area: Area;
   status: ProductStatus;
   /** Shown first on the home page and in larger catalog cards. */
   flagship?: boolean;
@@ -68,4 +70,42 @@ export type DevlogEntry = {
   title: string;
   product?: string; // product slug
   body: string;
+};
+
+/**
+ * How far a product or edition has travelled toward its users. This is
+ * separate from `ProductStatus` (what kind of work it is) and answers one
+ * question only: can someone use it, and has that been checked?
+ *
+ * - planned: described, nothing built.
+ * - in-development: code exists, no build is offered to anyone.
+ * - built: a build artifact exists (for example a CI package), not deployed.
+ * - deployed: running somewhere reachable, not yet checked end to end.
+ * - production-verified: running and checked end to end on its live address.
+ */
+export type ReleaseStage =
+  | "planned"
+  | "in-development"
+  | "built"
+  | "deployed"
+  | "production-verified";
+
+/** The public areas of the portal. Each product belongs to exactly one. */
+export type Area = "games" | "software" | "ai-laboratory" | "hardware" | "creative";
+
+export type Release = {
+  /** Product slug. */
+  product: string;
+  /** Edition name when the record is about one edition, not the whole product. */
+  edition?: string;
+  stage: ReleaseStage;
+  /** Public, factual note on what supports the stage. No internal names. */
+  evidence: string;
+  /** ISO yyyy-mm-dd: when the evidence was last checked. */
+  checkedOn: string;
+  /**
+   * Public address. Only for deployed or production-verified releases, and
+   * only after the address was checked to respond on `checkedOn`.
+   */
+  url?: string;
 };

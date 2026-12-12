@@ -1,0 +1,37 @@
+# Caddy obtains and renews TLS certificates automatically and redirects
+# HTTP to HTTPS for every site address that is a real domain name.
+#
+# SITE_ADDRESS  the public host name, e.g. example.com (set in the env file)
+# ACME_EMAIL    contact address for the certificate authority (required, so the
+#               `email` option below is never empty; the compose file enforces it)
+
+{
+	email {$ACME_EMAIL}
+}
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	# HSTS: one year. includeSubDomains and preload are deliberately NOT set;
+	# they are hard to undo and need an owner decision (see docs/DEPLOYMENT.md).
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	# Page bodies are small and the site accepts no uploads.
+	request_body {
+		max_size 64KB
+	}
+
+	reverse_proxy web:3000 {
+		health_uri /api/health
+		health_interval 30s
+		health_timeout 5s
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

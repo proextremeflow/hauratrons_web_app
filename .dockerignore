@@ -1,9 +1,26 @@
-node_modules
-.next
+# Keep the build context small and free of local state and secrets.
 .git
-.env*
+.github
+.next
+node_modules
+coverage
+npm-debug.log*
+
+# Never send environment files or keys into an image build.
+.env
+.env.*
 !.env.example
-*.tsbuildinfo
+*.pem
+*.key
+
+# Not needed to build the app.
+deploy
+docs
+*.md
+!README.md
+tsconfig.tsbuildinfo
+.DS_Store
 test-results
-*.jpg
-!public/**/*.jpg
+
+# Stray images in the repository root are not part of the site.
+/*.jpg

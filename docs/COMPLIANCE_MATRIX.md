@@ -71,7 +71,7 @@ Owner column: **O** = owner, **A** = agent can maintain it, **O+A** = both.
 | P-01 | Minimise personal data | No accounts, forms, cookies or analytics | e2e: one origin, no cookies, on 7 pages | A | Verified locally |
 | P-02 | No third-party requests (fonts, scripts) | Self-hosted Archivo font | e2e same-origin test; build runs offline | A | Verified locally |
 | P-03 | Inventory of personal data | [DATA_INVENTORY.md](DATA_INVENTORY.md) | | O+A | Documented only |
-| P-04 | Privacy notice in the languages offered | `/privacy` and `/pl/prywatnosc` | Pages exist and are tested; text is a draft, **not legal advice**; controller identity, hosting provider and retention are still pending | O | Owner action |
+| P-04 | Privacy notice in the languages offered | `/privacy`, `/pl/privacy`, `/de/privacy`, `/es/privacy` | Pages exist and are tested; text is a draft, **not legal advice**; controller identity, hosting provider and retention are still pending | O | Owner action |
 | P-05 | Defined log retention | Size-based rotation exists; no time limit chosen | | O | Owner action |
 | P-06 | Processor agreement with the hosting provider | Provider's standard terms | Not reviewed | O | Owner action |
 | P-07 | Rights requests and breach handling | [INCIDENT_RESPONSE.md](INCIDENT_RESPONSE.md) | Never exercised | O | Documented only |

@@ -21,7 +21,7 @@ Mission Control (private dashboard) and any commerce are **not implemented**. Th
 | Security response headers | `src/lib/security-headers.ts`, applied in `next.config.ts` | CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`. Unit tests and e2e tests check them. |
 | Framework not advertised | `poweredByHeader: false` | |
 | No third-party origins | self-hosted font, no scripts | e2e test records every request on 7 pages and requires one origin and no cookies |
-| Unknown product slugs return 404 | `src/proxy.ts` | Streaming pages start with HTTP 200, so the check runs before streaming. Malformed or traversal-style slugs are rejected too. |
+| Unknown addresses return 404 | `src/proxy.ts` | Streaming pages start with HTTP 200, so the check runs before streaming. Malformed or traversal-style slugs are rejected too. |
 | Contact address validated | `src/lib/contact.ts` | The value comes from the build environment, never from a visitor. Rejects whitespace, quotes and angle brackets. |
 | Mission Control denied by default | `src/features/mission-control/access.ts` | No route exists. Adding one before real authentication is forbidden by [AGENTS.md](../AGENTS.md). |
 | Health endpoint | `src/app/api/health/route.ts` | Returns only `{status, version}`, `Cache-Control: no-store`. The version is a release identifier. |

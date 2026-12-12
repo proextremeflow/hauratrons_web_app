@@ -11,7 +11,7 @@ Version 0.2, production-readiness work in progress. Nothing is deployed. See [do
 | Area | State |
 |---|---|
 | Public portal: home, product catalog, product pages, section pages | Working |
-| English (default) and Polish (`/pl`), privacy notice and contact page | Working; the legal text is a draft that needs the owner's details |
+| The whole site in English (default), Polish (`/pl`), German (`/de`) and Spanish (`/es`) | Working, covered by tests; translations have not been reviewed by native speakers; the legal text is a draft that needs the owner's details |
 | SEO: metadata, Open Graph, hreflang, sitemap, robots | Working |
 | Security headers, health endpoint, real 404s | Working, covered by tests |
 | Automated tests: unit, end-to-end, accessibility (axe) | Passing locally |
@@ -62,14 +62,15 @@ Next.js 16 (App Router, Cache Components, standalone output), React 19, TypeScri
 
 ```
 src/
-  app/                  routes: (en) group at the root, pl/ for Polish, api/health
+  app/                  routes: (en) at the root, [lang] for other languages, api/health
   components/           presentation: brand, layout, home, products, legal
   data/                 public content: products, studio, navigation
   features/
     mission-control/    private dashboard: types and access policy, not routed
-  i18n/                 locales, route table, typed dictionaries
+  i18n/                 languages, route table, interface and catalog texts
+  views/                page contents, one for all languages
   lib/                  security headers, contact address, site URL
-  proxy.ts              real 404 for unknown product slugs
+  proxy.ts              real 404 for unknown addresses
 e2e/                    Playwright tests
 deploy/                 Compose file, Caddyfile, deploy and rollback script, env template
 Dockerfile

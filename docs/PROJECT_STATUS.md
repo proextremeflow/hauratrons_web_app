@@ -77,3 +77,18 @@ Isolated verification on 2026-12-09: `git hash-object catalog-search.ts` matched
 Added a local three-product comparison on the existing English catalog, with duplicate selection disabled, separate current/planned capabilities, and unit/browser regression cases. Full verification pending. No new dependencies, routes, external requests or persistence. The earlier verification applies only to its stated code revision.
 
 Isolated verification on 2026-12-09: TypeScript 5.8.3, `tsc --strict --target ES2020 --module commonjs catalog-comparison.ts` against a minimal Product fixture; five Node.js 22.16.0 assertions passed (order/deduplication/cap, empty, missing, catalog immutability, selection immutability). Git blob 1fdafbc998541c04c9ab78c803a78f90017063f1 matched the committed helper. Full Next.js build and UI test not run: git remote access from the test environment failed with DNS resolution error. This is not a full project typecheck or Vitest/Playwright run.
+
+## Four languages (2026-12-12)
+
+Branch `feature/portal-four-language-localization`, on top of `feature/studio-portal-areas`. The whole site in English, Polish, German and Spanish, a language selector in the header, catalog filters kept in the address, real 404 pages in every language. This section replaces the pending notes above for catalog discovery and comparison.
+
+| Check | Command | Result |
+|---|---|---|
+| Lint, typecheck, unit tests, build | `npm run check` | exit 0; 10 files, 90 tests passed; 131 static pages |
+| End-to-end and accessibility | `npm run e2e` (desktop Chrome and Pixel 7 profile) | **910 passed, 0 failed**, 154 skipped by design (narrow-screen, width and keyboard checks run on one profile only) |
+
+The end-to-end suite now visits all 29 pages in all four languages (116 addresses): status 200, `lang`, one `h1`, canonical address and five `hreflang` links, internal links that exist and stay in the language, no console errors or hydration warnings, axe rules, no horizontal overflow at 412 and 320 px, no title word cut at 320 px. The header with the open language list is measured in every language at 320, 390, 430, 768, 1024, 1280, 1366, 1920 and 3440 px.
+
+Defect found and fixed: the proxy rewrite for unknown products stopped returning status 404 (it returned 200). Every unknown address now gets a real 404.
+
+Not verified: Firefox, Safari, real phones, screen readers, and a review of the Polish, German and Spanish texts by native speakers.

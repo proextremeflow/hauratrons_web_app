@@ -18,8 +18,8 @@ Status legend: **done**, **next**, **later**.
 Done in the repository, verified locally:
 
 - [x] Self-hosted font; build needs no network beyond the package registry
-- [x] English and Polish, privacy notice, contact page, hreflang, sitemap alternates
-- [x] Security headers, health endpoint, real 404 for unknown product slugs
+- [x] English, Polish, German and Spanish, privacy notice, contact page, hreflang, sitemap alternates
+- [x] Security headers, health endpoint, real 404 for unknown addresses
 - [x] Playwright end-to-end tests, axe accessibility checks, overflow checks at 412 px and 320 px
 - [x] Deploy script with a health gate and automatic rollback, tested with fakes
 - [x] Documents: deployment, security, risk register, compliance matrix, data inventory, backup, incident response, commerce readiness

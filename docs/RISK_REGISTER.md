@@ -28,6 +28,7 @@ Scale: likelihood and impact are **Low**, **Medium** or **High**, judged by the 
 | R-18 | Commerce is switched on before legal, tax and payment work is done. | Low | High | Not implemented. [COMMERCE.md](COMMERCE.md) lists what must exist first. | Mitigated by absence |
 | R-19 | Automated accessibility checks pass but real users still meet barriers. | Medium | Medium | axe on all pages, overflow checks at 320 px. Manual review with a screen reader and keyboard is still needed. | Open |
 | R-20 | No external monitoring: an outage is noticed late. | Medium | Low | Health endpoint and container health check exist. An external uptime check is an owner choice. | Open |
+| R-21 | A translation says more than the English text, or a legal text reads wrongly: the Polish, German and Spanish texts were not reviewed by native speakers or a lawyer. | Medium | Medium | Facts (status, stage, dates) are shared, not translated; tests compare structure in all languages; native review before relying on the legal pages. | Open: owner review |
 
 ## Review
 

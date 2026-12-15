@@ -7,6 +7,7 @@ import { getContent } from "@/i18n/content";
 import { getDictionary } from "@/i18n/dictionaries";
 import { format } from "@/i18n/format";
 import { siteUrl } from "@/lib/site";
+import { defaultStyle, restoreStyleScript, themeColors } from "@/lib/visual-style";
 import "@/app/globals.css";
 
 /** Defaults shared by every page of one language. */
@@ -24,13 +25,17 @@ export function siteMetadata(locale: Locale): Metadata {
   };
 }
 
-export const siteViewport: Viewport = { themeColor: "#0f1012", colorScheme: "dark" };
+export const siteViewport: Viewport = { themeColor: themeColors[defaultStyle] };
 
 /** The whole HTML document around a page, in one language. */
 export function SiteDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
   const { common, header } = getDictionary(locale);
   return (
-    <html lang={locale} className="antialiased">
+    // The head script may change `data-style` before React starts.
+    <html lang={locale} data-style={defaultStyle} className="antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: restoreStyleScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
@@ -48,6 +53,7 @@ export function SiteDocument({ locale, children }: { locale: Locale; children: R
             close: header.close,
             language: format(header.language, { language: localeMeta[locale].name }),
             languages: header.languages,
+            styles: header.styles,
           }}
         />
         <main id="main" className="flex-1">

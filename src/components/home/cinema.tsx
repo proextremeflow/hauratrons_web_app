@@ -1,21 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { mountMood } from "./mood.mjs";
+import { StyleSwitch, type StyleLabels } from "@/components/layout/style-switch";
 import { NeuralField } from "./neural-field";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 type Scene = { name: string; description: string; href: string; action: string };
 
-export function Cinema({ locale, title, scenes }: { locale: string; title: string; scenes: Scene[] }) {
+export function Cinema({ title, scenes, styles }: { title: string; scenes: Scene[]; styles: StyleLabels }) {
   const [index, setIndex] = useState(0);
-  const host = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (host.current) return mountMood(host.current, locale);
-  }, [locale]);
   const scene = scenes[index];
   return (
-    <section className="cinema" ref={host}>
+    <section className="cinema" data-scene={index}>
       <NeuralField />
       <div className="shell cinema-content">
         <div aria-live="polite">
@@ -30,6 +26,7 @@ export function Cinema({ locale, title, scenes }: { locale: string; title: strin
               onClick={() => setIndex(position)}>{name}</button>
           ))}
         </div>
+        <StyleSwitch labels={styles} />
       </div>
     </section>
   );

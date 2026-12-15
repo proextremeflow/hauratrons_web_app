@@ -9,7 +9,8 @@
     "allSections": "All sections",
     "close": "Close",
     "language": "Language: {language}. Change language",
-    "languages": "Choose a language"
+    "languages": "Choose a language",
+    "styles": { "group": "Page style", "cinema": "Cinema", "heaven": "Heaven", "limbo": "Limbo" }
   },
   "footer": {
     "studio": "Studio",
@@ -247,7 +248,7 @@
         "items": [
           "It has no user accounts and no sign-in.",
           "It has no forms that collect data.",
-          "It sets no cookies. The chosen language is part of the page address and is not stored.",
+          "It sets no cookies. The chosen language is part of the page address and is not stored. The visual style you choose is remembered only by your browser and is never sent anywhere.",
           "It uses no analytics, advertising or tracking scripts.",
           "It loads no fonts, scripts or content from other websites. Fonts are served from this site."
         ]

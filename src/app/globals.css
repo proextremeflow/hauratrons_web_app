@@ -34,22 +34,28 @@
 
 /*
  * Hauratrons design tokens.
- * Five brand colors only. Bronze is the single accent; Signal is reserved
- * for "alive" states (status of products that run today).
+ * Five brand colors per look (`data-style` on <html>, see lib/visual-style.ts).
+ * Obsidian is always the page and Ivory the text on it, also in the light look.
+ * Bronze is the single accent; Signal is reserved for "alive" states (status of
+ * products that run today). Neuron is the gold of the neural network and of the
+ * mark: the one color all looks have in common.
  */
-@theme {
-  --color-obsidian: #0f1012;
-  --color-graphite: #2a2c30;
-  --color-bronze: #cdb377;
-  --color-ivory: #e8e0cc;
+@theme static {
+  /* Cinema: black and red. The default look. */
+  --color-obsidian: #09090b;
+  --color-graphite: #29282b;
+  --color-bronze: #ff635a;
+  --color-ivory: #f4f1ee;
   --color-signal: #8aa0ae;
+  --color-neuron: #cdb377;
+  --color-neuron-light: #ffe4a3;
 
   /* Derived tones, mixed from the palette rather than invented. */
-  --color-ivory-soft: color-mix(in oklab, #e8e0cc 68%, #0f1012);
-  --color-ivory-faint: color-mix(in oklab, #e8e0cc 44%, #0f1012);
-  --color-line: color-mix(in oklab, #e8e0cc 13%, transparent);
-  --color-line-strong: color-mix(in oklab, #e8e0cc 24%, transparent);
-  --color-panel: color-mix(in oklab, #2a2c30 55%, #0f1012);
+  --color-ivory-soft: color-mix(in oklab, var(--color-ivory) 68%, var(--color-obsidian));
+  --color-ivory-faint: color-mix(in oklab, var(--color-ivory) 48%, var(--color-obsidian));
+  --color-line: color-mix(in oklab, var(--color-ivory) 13%, transparent);
+  --color-line-strong: color-mix(in oklab, var(--color-ivory) 24%, transparent);
+  --color-panel: color-mix(in oklab, var(--color-graphite) 55%, var(--color-obsidian));
 
   --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
@@ -59,8 +65,40 @@
 @layer base {
   html {
     background: var(--color-obsidian);
-    color: var(--color-ivory);
     color-scheme: dark;
+  }
+
+  /* Heaven: white and blue, light and airy. */
+  html[data-style="heaven"] {
+    --color-obsidian: #f5f9fd;
+    --color-graphite: #d5e5f4;
+    --color-bronze: #1b5c9e;
+    --color-ivory: #12253b;
+    --color-signal: #2f7fb5;
+    --color-neuron: #b07d1c;
+    --color-neuron-light: #d99a1f;
+    --color-ivory-soft: color-mix(in oklab, var(--color-ivory) 78%, var(--color-obsidian));
+    --color-ivory-faint: color-mix(in oklab, var(--color-ivory) 62%, var(--color-obsidian));
+    color-scheme: light;
+    background: linear-gradient(#d3e6f7, #f5f9fd 60rem) var(--color-obsidian) no-repeat;
+  }
+
+  /* Limbo: wet concrete after the end of the world. */
+  html[data-style="limbo"] {
+    --color-obsidian: #363b3d;
+    --color-graphite: #596063;
+    --color-bronze: #ecc470;
+    --color-ivory: #f0f2f1;
+    --color-signal: #b3c8d4;
+    --color-neuron: #e2bb66;
+    --color-ivory-soft: color-mix(in oklab, var(--color-ivory) 80%, var(--color-obsidian));
+    --color-ivory-faint: color-mix(in oklab, var(--color-ivory) 58%, var(--color-obsidian));
+    background: var(--concrete) var(--color-obsidian);
+    --concrete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .72 0 0 0 0 .72 0 0 0 .45 -.14'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  }
+
+  html {
+    color: var(--color-ivory);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
   }
@@ -190,46 +228,67 @@
   }
 }
 
-/* Cinema art direction. Keep the existing accent token for all portal views. */
+/*
+ * Hero of the home page and header of every product page: a picture, a shade
+ * that keeps the text readable, the neural network, then the content.
+ * `--art` picks one picture per look, so only that one is downloaded.
+ */
 .cinema, .product-cinema {
+  --art: url("/art/studio.webp");
   position: relative;
   isolation: isolate;
   overflow: hidden;
   container-type: inline-size;
   background: var(--color-obsidian);
 }
+.cinema[data-scene="1"], [data-product="phantom-grid"] { --art: url("/art/tower.webp"); }
+.cinema[data-scene="2"], [data-product="plot-armor"] { --art: url("/art/knight.webp"); }
+.cinema[data-scene="3"], [data-product="lunaguard"] { --art: url("/art/camera.webp"); --art-filter: grayscale(1) brightness(.6); }
+
+[data-style="heaven"] :is(.cinema, .product-cinema) { --art: url("/art/sky.webp"); --art-filter: none; }
+[data-style="heaven"] :is(.cinema[data-scene="1"], [data-product="phantom-grid"]) { --art: url("/art/tower-day.webp"); }
+[data-style="heaven"] :is(.cinema[data-scene="3"], [data-product="lunaguard"]) { --art: url("/art/camera.webp"); }
+
+[data-style="limbo"] :is(.cinema, .product-cinema) { --art: url("/art/blocks.webp"); --art-filter: saturate(.55) brightness(1.5); --rain: 1; }
+[data-style="limbo"] :is(.cinema[data-scene="1"], [data-product="phantom-grid"]) { --art: url("/art/tower.webp"); --art-filter: grayscale(1) brightness(1.35); }
+[data-style="limbo"] :is(.cinema[data-scene="2"], [data-product="plot-armor"]) { --art: url("/art/raven.webp"); --art-filter: grayscale(1) brightness(1.45); }
+[data-style="limbo"] :is(.cinema[data-scene="3"], [data-product="lunaguard"]) { --art: url("/art/camera.webp"); --art-filter: grayscale(1) brightness(.7); }
+
 .cinema::before, .product-cinema::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: url("/cinema.webp") left top / 202% 202% no-repeat;
+  background: var(--art) center / cover no-repeat;
+  filter: var(--art-filter, none);
   animation: cinema-drift 16s ease-in-out infinite alternate;
 }
-.cinema[data-scene="1"]::before, [data-product="phantom-grid"]::before { background-position: right top; }
-.cinema[data-scene="2"]::before, [data-product="plot-armor"]::before { background-position: left bottom; }
-.cinema[data-scene="3"]::before, [data-product="lunaguard"]::before { background-image: url("/camera.webp"); background-position: left top; filter: grayscale(1) brightness(.65); }
+/* The header reaches both edges of the window, its text stays in the shell. */
+.product-cinema { max-width: none; padding-inline: max(clamp(1.25rem, 4vw, 3rem), calc((100% - 84rem) / 2 + 3rem)); }
+.product-cinema::before { opacity: .6; }
+/* The shade sits with the picture, so the neurons stay bright above both. */
 .cinema::after, .product-cinema::after {
+  --shade: var(--color-obsidian);
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: radial-gradient(circle 180px at var(--light-x,75%) var(--light-y,45%), #cdb37720, transparent),
-    linear-gradient(90deg, #0f1012f5, #0f1012bd 42%, transparent 85%),
-    linear-gradient(transparent 48%, #0f1012 100%);
+  z-index: -2;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--shade) 94%, transparent), color-mix(in srgb, var(--shade) 72%, transparent) 42%, transparent 85%),
+    linear-gradient(transparent 45%, var(--shade) 96%);
 }
-.cinema-content { min-height: clamp(36rem, 52vw, 58rem); display: flex; flex-direction: column; justify-content: space-between; padding-block: 9% 2rem; gap: 4rem; }
+.neurons { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.cinema-content { min-height: clamp(36rem, 52vw, 58rem); display: flex; flex-direction: column; justify-content: space-between; padding-block: 9% 2rem; gap: 2.5rem; }
 .cinema h1 { font-size: clamp(2rem,7.4vw,8rem); margin-block: 1.5rem; }
 .cinema-copy { max-width: 32rem; line-height: 1.6; font-size: 1.125rem; }
 .cinema-action { display: inline-block; margin-top: 2rem; padding-bottom: .5rem; border-bottom: 2px solid var(--color-bronze); }
-.cinema-tabs { display: grid; grid-template-columns: repeat(4,1fr); }
+.cinema-tabs { display: grid; grid-template-columns: repeat(4,1fr); margin-top: auto; }
 .cinema-tabs button { text-align: left; padding-block: 1rem; border-top: 1px solid var(--color-line-strong); cursor: pointer; }
 .cinema-tabs button:is(:hover,[aria-pressed=true]) { color: var(--color-bronze); border-color: currentColor; }
-.product-cinema::before { opacity: .48; }
 @keyframes cinema-drift { to { transform: scale(1.065); } }
 @media (max-width: 760px) {
-  .cinema::before, .product-cinema::before { height: 74vw; }
-  .cinema::after, .product-cinema::after { background: linear-gradient(transparent, #0f1012 70vw); }
+  .cinema::before, .product-cinema::before { height: 82vw; }
+  .cinema::after, .product-cinema::after { background: linear-gradient(transparent, var(--shade) 78vw); }
   .cinema-content { padding-top: 52vw; gap: 2rem; }
   .cinema-tabs { grid-template-columns: repeat(2,1fr); }
 }
@@ -237,26 +296,23 @@
   .cinema::before, .product-cinema::before { animation: none; }
 }
 
-.cinema{--mood:#cdb377;--color-bronze:var(--mood);isolation:isolate;position:relative;overflow:hidden}
-.cinema::before,.cinema::after{display:none}
-.mood-layer,.mood-layer>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.mood-layer{z-index:-1;overflow:hidden;container-type:size;background:#111}
-.mood-layer>div{background:url(/worlds.webp) left top/ max(202cqw,202cqh) max(202cqw,202cqh) no-repeat}
-/* The red artwork takes on the brass of Plot Armor. */
-.mood-layer>div:first-child,.product-cinema:not([data-product="lunaguard"])::before{filter:grayscale(1) sepia(.55) brightness(.95)}
-/* Artwork and its shade sit at -2, so the neurons stay bright above both. */
-.product-cinema::after{z-index:-2}
-.neurons{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.mood-layer>div:nth-child(2){background-position:right top}
-.mood-layer>div:nth-child(3){background-position:left bottom}
-.mood-layer>div:nth-child(4){background-position:right bottom}
-.mood-layer>div:nth-child(5){background:url(/sky.webp) center/cover}
-.mood-layer:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0f1012df,transparent 95%),linear-gradient(0deg,#0f1012fa,transparent 66%)}
-.mood-controls{width:100%;padding-block:14px;color:#fff}
-.mood-controls>div{display:flex;justify-content:space-between;align-items:center;font:12px system-ui;gap:8px}
-.mood-controls strong{color:var(--mood);font-size:18px}
-.mood-controls input{display:block;width:100%;height:40px;margin:6px 0;cursor:ew-resize;accent-color:var(--mood);appearance:none;background:linear-gradient(90deg,#cdb377,#beb2a3,#59ceab,#ffa341,#b0e1ff) center/100% 3px no-repeat}
-.mood-controls input::-webkit-slider-thumb{appearance:none;width:21px;height:21px;background:var(--mood);border:3px solid white;box-shadow:0 0 22px var(--mood);border-radius:50%}
-.mood-controls button{background:none;color:white;border:0;padding:5px 0;font:inherit;cursor:pointer}
-.mood-controls button:hover{color:var(--mood)}
-@media(max-width:620px){.mood-controls>div{font-size:10px;gap:4px}.mood-layer:after{background:linear-gradient(#0f101266,#0f101299 40%,#0f1012fa)}}
+/* Choice of the look: labelled in the hero and the menu, swatches in the header. */
+.style-choice { display: flex; flex-wrap: wrap; gap: .5rem; }
+.style-option {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: 2.75rem;
+  padding-inline: .75rem 1rem;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-obsidian);
+  color: var(--color-ivory-soft);
+  cursor: pointer;
+}
+.style-option:is(:hover,[aria-pressed=true]) { border-color: var(--color-neuron); color: var(--color-ivory); }
+.style-dot { display: grid; place-items: center; width: 2rem; height: 2.75rem; cursor: pointer; }
+.style-swatch { width: 1.125rem; height: 1.125rem; border: 1px solid #cdb377; border-radius: 50%; }
+.style-swatch[data-swatch="cinema"] { background: linear-gradient(135deg, #09090b 50%, #d3251f 50%); }
+.style-swatch[data-swatch="heaven"] { background: linear-gradient(135deg, #ffffff 50%, #7db8ea 50%); }
+.style-swatch[data-swatch="limbo"] { background: linear-gradient(135deg, #9a9f9f 50%, #52585a 50%); }
+[aria-pressed="true"] > .style-swatch { outline: 2px solid var(--color-neuron); outline-offset: 2px; }

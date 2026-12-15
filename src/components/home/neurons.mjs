@@ -1,12 +1,13 @@
 /**
- * Golden neural network drawn on a canvas. Neurons drift, fire signals along
+ * Golden neural network drawn on a canvas, the same in every look of the portal. Neurons drift, fire signals along
  * their links, lean towards the pointer and answer a click or a tap.
  *
  * With reduced motion nothing moves by itself: the network is a still picture
  * that only lights up around the pointer.
+ *
+ * The shade of gold comes from the `--color-neuron` tokens and `--rain: 1` adds
+ * rain behind the network; both are read again when the look changes.
  */
-const GOLD = "205,179,119";
-const LIGHT = "255,228,163";
 const REACH = 230;
 const FRAME = 1000 / 60;
 
@@ -25,14 +26,14 @@ export function neuronCount(width, height) {
   return Math.round(Math.min(120, Math.max(38, (width * height) / 10500)));
 }
 
-function glowSprite() {
+function glowSprite(gold, light) {
   const sprite = document.createElement("canvas");
   sprite.width = sprite.height = 64;
   const ctx = sprite.getContext("2d");
   const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  gradient.addColorStop(0, `rgba(${LIGHT},.95)`);
-  gradient.addColorStop(0.2, `rgba(${GOLD},.5)`);
-  gradient.addColorStop(1, `rgba(${GOLD},0)`);
+  gradient.addColorStop(0, light);
+  gradient.addColorStop(0.2, `${gold}80`);
+  gradient.addColorStop(1, `${gold}00`);
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, 64, 64);
   return sprite;
@@ -46,7 +47,10 @@ export function mountNeurons(host) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return () => canvas.remove();
 
-  const glow = glowSprite();
+  let gold = "";
+  let light = "";
+  let glow;
+  let rain = [];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const pointer = { x: 0, y: 0, power: 0, inside: false };
   let width = 0;
@@ -59,6 +63,31 @@ export function mountNeurons(host) {
   let last = 0;
   let nextSignal = 0;
   let visible = true;
+
+  function readLook() {
+    const style = getComputedStyle(host);
+    gold = style.getPropertyValue("--color-neuron").trim();
+    light = style.getPropertyValue("--color-neuron-light").trim();
+    glow = glowSprite(gold, light);
+    const drops = style.getPropertyValue("--rain").trim() === "1" ? Math.min(260, Math.round(width / 5)) : 0;
+    rain = scatter(drops).map(({ x, y, phase }) => ({ x, y, speed: 0.75 + phase / 9 }));
+  }
+
+  /** Falls with the clock; under reduced motion only the rain in the picture is left. */
+  function paintRain(now) {
+    if (rain.length === 0 || reduce.matches) return;
+    ctx.strokeStyle = "#dfe7ea";
+    ctx.lineWidth = 1;
+    for (const { x, y, speed } of rain) {
+      const length = 16 + speed * 14;
+      const top = ((y * height + now * speed * 0.62) % (height + length)) - length;
+      ctx.globalAlpha = 0.1 + speed * 0.11;
+      ctx.beginPath();
+      ctx.moveTo(x * width, top);
+      ctx.lineTo(x * width - length * 0.12, top + length);
+      ctx.stroke();
+    }
+  }
 
   function place(now) {
     const time = reduce.matches ? 0 : now / 1000;
@@ -111,10 +140,11 @@ export function mountNeurons(host) {
 
   function paint(now) {
     ctx.clearRect(0, 0, width, height);
+    paintRain(now);
     for (const { a, b, strength } of links) {
       const near = Math.max(points[a].near, points[b].near);
       ctx.globalAlpha = Math.min(1, strength * 0.62 + near * 0.6);
-      ctx.strokeStyle = `rgb(${near > 0.3 ? LIGHT : GOLD})`;
+      ctx.strokeStyle = near > 0.3 ? light : gold;
       ctx.lineWidth = 0.9 + near * 1.3;
       ctx.beginPath();
       ctx.moveTo(points[a].x, points[a].y);
@@ -122,7 +152,7 @@ export function mountNeurons(host) {
       ctx.stroke();
     }
     if (pointer.power > 0.01) {
-      ctx.strokeStyle = `rgb(${LIGHT})`;
+      ctx.strokeStyle = light;
       ctx.lineWidth = 1;
       for (const { x, y, near } of points) {
         if (near < 0.12) continue;
@@ -139,7 +169,7 @@ export function mountNeurons(host) {
       const size = neurons[i].size;
       dot(x, y, size * (4 + near * 4), 0.4 + beat * 0.3 + near * 0.5);
       ctx.globalAlpha = 0.85;
-      ctx.fillStyle = `rgb(${near > 0.3 ? LIGHT : GOLD})`;
+      ctx.fillStyle = near > 0.3 ? light : gold;
       ctx.beginPath();
       ctx.arc(x, y, size * (0.8 + near * 0.6), 0, Math.PI * 2);
       ctx.fill();
@@ -231,7 +261,12 @@ export function mountNeurons(host) {
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     neurons = scatter(neuronCount(width, height));
     signals = [];
+    readLook();
     render(performance.now());
+    wake();
+  });
+  const look = new MutationObserver(() => {
+    readLook();
     wake();
   });
   const watch = new IntersectionObserver(([entry]) => {
@@ -241,6 +276,7 @@ export function mountNeurons(host) {
 
   resize.observe(canvas);
   watch.observe(canvas);
+  look.observe(document.documentElement, { attributeFilter: ["data-style"] });
   host.addEventListener("pointermove", move, { passive: true });
   host.addEventListener("pointerdown", press, { passive: true });
   host.addEventListener("pointerleave", leave);
@@ -251,6 +287,7 @@ export function mountNeurons(host) {
     cancelAnimationFrame(frame);
     resize.disconnect();
     watch.disconnect();
+    look.disconnect();
     host.removeEventListener("pointermove", move);
     host.removeEventListener("pointerdown", press);
     host.removeEventListener("pointerleave", leave);

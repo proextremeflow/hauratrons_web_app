@@ -25,8 +25,9 @@ for (const path of ["/", "/products/lunaguard"]) {
   test(`${path} shows neurons that move on their own`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator("canvas.neurons")).toHaveCount(1);
+    // The first frame is drawn after the canvas has been measured.
+    await expect.poll(async () => (await picture(page)).length).toBeGreaterThan(5000);
     const before = await picture(page);
-    expect(before.length).toBeGreaterThan(5000);
     await expect.poll(() => picture(page)).not.toBe(before);
   });
 }

@@ -38,18 +38,18 @@
  * for "alive" states (status of products that run today).
  */
 @theme {
-  --color-obsidian: #0c1016;
-  --color-graphite: #202832;
-  --color-bronze: #b9a17c;
-  --color-ivory: #e7e2d9;
-  --color-signal: #61877f;
+  --color-obsidian: #09090b;
+  --color-graphite: #262628;
+  --color-bronze: #ff635a;
+  --color-ivory: #f4f3f1;
+  --color-signal: #83b6aa;
 
   /* Derived tones, mixed from the palette rather than invented. */
-  --color-ivory-soft: color-mix(in oklab, #e7e2d9 68%, #0c1016);
-  --color-ivory-faint: color-mix(in oklab, #e7e2d9 44%, #0c1016);
-  --color-line: color-mix(in oklab, #e7e2d9 13%, transparent);
-  --color-line-strong: color-mix(in oklab, #e7e2d9 24%, transparent);
-  --color-panel: color-mix(in oklab, #202832 55%, #0c1016);
+  --color-ivory-soft: color-mix(in oklab, #f4f3f1 68%, #09090b);
+  --color-ivory-faint: color-mix(in oklab, #f4f3f1 44%, #09090b);
+  --color-line: color-mix(in oklab, #f4f3f1 13%, transparent);
+  --color-line-strong: color-mix(in oklab, #f4f3f1 24%, transparent);
+  --color-panel: color-mix(in oklab, #262628 55%, #09090b);
 
   --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
@@ -188,4 +188,51 @@
     opacity: 1;
     transform: none;
   }
+}
+
+/* Cinema art direction. Keep the existing accent token for all portal views. */
+.cinema, .product-cinema {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--color-obsidian);
+}
+.cinema::before, .product-cinema::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("/cinema.webp") left top / 202% 202% no-repeat;
+  animation: cinema-drift 16s ease-in-out infinite alternate;
+}
+.cinema[data-scene="1"]::before, [data-product="phantom-grid"]::before { background-position: right top; }
+.cinema[data-scene="2"]::before, [data-product="plot-armor"]::before { background-position: left bottom; }
+.cinema[data-scene="3"]::before, [data-product="lunaguard"]::before { background-image: url("/camera.webp"); background-position: left top; filter: grayscale(1) brightness(.65); }
+.cinema::after, .product-cinema::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle 180px at var(--light-x,75%) var(--light-y,45%), #ff635a20, transparent),
+    linear-gradient(90deg, #09090bf5, #09090bbd 42%, transparent 85%),
+    linear-gradient(transparent 48%, #09090b 100%);
+}
+.cinema-content { min-height: clamp(36rem, 52vw, 58rem); display: flex; flex-direction: column; justify-content: space-between; padding-block: 9% 2rem; gap: 4rem; }
+.cinema h1 { font-size: clamp(2rem,7.4vw,8rem); margin-block: 1.5rem; }
+.cinema-copy { max-width: 32rem; line-height: 1.6; font-size: 1.125rem; }
+.cinema-action { display: inline-block; margin-top: 2rem; padding-bottom: .5rem; border-bottom: 2px solid var(--color-bronze); }
+.cinema-tabs { display: grid; grid-template-columns: repeat(4,1fr); }
+.cinema-tabs button { text-align: left; padding-block: 1rem; border-top: 1px solid var(--color-line-strong); cursor: pointer; }
+.cinema-tabs button:is(:hover,[aria-pressed=true]) { color: var(--color-bronze); border-color: currentColor; }
+.product-cinema::before { opacity: .48; }
+@keyframes cinema-drift { to { transform: scale(1.065); } }
+@media (max-width: 760px) {
+  .cinema::before, .product-cinema::before { height: 74vw; }
+  .cinema::after, .product-cinema::after { background: linear-gradient(transparent, #09090b 70vw); }
+  .cinema-content { padding-top: 52vw; gap: 2rem; }
+  .cinema-tabs { grid-template-columns: repeat(2,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema::before, .product-cinema::before { animation: none; }
 }

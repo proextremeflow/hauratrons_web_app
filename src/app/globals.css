@@ -235,6 +235,8 @@
  */
 .cinema, .product-cinema {
   --art: url("/art/studio.webp");
+  --ambience: sparks;
+  --neuron-rest: .1;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -245,11 +247,11 @@
 .cinema[data-scene="2"], [data-product="plot-armor"] { --art: url("/art/knight.webp"); }
 .cinema[data-scene="3"], [data-product="lunaguard"] { --art: url("/art/camera.webp"); --art-filter: grayscale(1) brightness(.6); }
 
-[data-style="heaven"] :is(.cinema, .product-cinema) { --art: url("/art/sky.webp"); --art-filter: none; }
+[data-style="heaven"] :is(.cinema, .product-cinema) { --art: url("/art/sky.webp"); --art-filter: none; --ambience: birds; --neuron-rest: .16; }
 [data-style="heaven"] :is(.cinema[data-scene="1"], [data-product="phantom-grid"]) { --art: url("/art/tower-day.webp"); }
 [data-style="heaven"] :is(.cinema[data-scene="3"], [data-product="lunaguard"]) { --art: url("/art/camera.webp"); }
 
-[data-style="limbo"] :is(.cinema, .product-cinema) { --art: url("/art/blocks.webp"); --art-filter: saturate(.55) brightness(1.5); --rain: 1; }
+[data-style="limbo"] :is(.cinema, .product-cinema) { --art: url("/art/blocks.webp"); --art-filter: saturate(.55) brightness(1.5); --ambience: rain; }
 [data-style="limbo"] :is(.cinema[data-scene="1"], [data-product="phantom-grid"]) { --art: url("/art/tower.webp"); --art-filter: grayscale(1) brightness(1.35); }
 [data-style="limbo"] :is(.cinema[data-scene="2"], [data-product="plot-armor"]) { --art: url("/art/raven.webp"); --art-filter: grayscale(1) brightness(1.45); }
 [data-style="limbo"] :is(.cinema[data-scene="3"], [data-product="lunaguard"]) { --art: url("/art/camera.webp"); --art-filter: grayscale(1) brightness(.7); }

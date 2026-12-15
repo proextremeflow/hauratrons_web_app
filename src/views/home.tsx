@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HauratronsMark } from "@/components/brand/hauratrons-mark";
+import { Cinema } from "@/components/home/cinema";
 import { SystemMap } from "@/components/home/system-map";
 import { ProductRegister } from "@/components/products/product-register";
 import type { Locale } from "@/i18n/config";
@@ -14,62 +14,25 @@ export function HomeView({ locale }: { locale: Locale }) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line">
-        <div className="shell grid items-center gap-12 pb-20 pt-16 md:pt-24 lg:grid-cols-[1.25fr_1fr] lg:pb-28">
-          <div className="relative z-10">
-            <h1>
-              <span className="type-display block text-[clamp(2.75rem,11vw,8.75rem)] min-[360px]:text-[clamp(3.25rem,11vw,8.75rem)]">
-                Hauratrons
-              </span>
-              <span className="type-heading mt-4 block text-[clamp(1.35rem,3vw,2.25rem)] text-ivory-soft">
-                {t.descriptor}
-              </span>
-            </h1>
-            <p className="type-heading mt-12 text-[clamp(1.6rem,3.4vw,2.75rem)] text-bronze">
-              {studio.slogan}
-            </p>
-            <p className="prose-measure mt-6 text-lg text-ivory-soft">{studio.description}</p>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link
-                href={localizePath("/products", locale)}
-                className="bg-bronze px-6 py-3 font-medium text-obsidian transition-colors hover:bg-ivory"
-              >
-                {t.explore}
-              </Link>
-              <Link href={localizePath("/roadmap", locale)} className="link-quiet text-ivory-soft hover:text-ivory">
-                {t.seeRoadmap}
-              </Link>
-            </div>
-          </div>
-
-          <div aria-hidden className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <svg
-              viewBox="0 0 100 100"
-              className="absolute inset-0 size-full scale-[1.45] rotate-30 opacity-35"
-              fill="none"
-            >
-              <path
-                d="M50 4 L89.84 27 L89.84 73 L50 96 L10.16 73 L10.16 27 Z"
-                stroke="var(--color-graphite)"
-                strokeWidth={0.6}
-              />
-            </svg>
-            <svg
-              viewBox="0 0 100 100"
-              className="absolute inset-0 size-full scale-[1.95] opacity-50"
-              fill="none"
-            >
-              <path
-                d="M50 4 L89.84 27 L89.84 73 L50 96 L10.16 73 L10.16 27 Z"
-                stroke="var(--color-graphite)"
-                strokeWidth={0.4}
-              />
-            </svg>
-            <HauratronsMark animated className="relative aspect-square w-full" />
-          </div>
-        </div>
-      </section>
+      <Cinema
+        title={t.descriptor}
+        scenes={[
+          { name: "Hauratrons", description: studio.description, href: localizePath("/products", locale), action: t.explore },
+          ...["phantom-grid", "plot-armor", "lunaguard"].flatMap((slug) => {
+            const product = products.find((item) => item.slug === slug);
+            return product ? [{
+              name: product.name,
+              description: product.tagline,
+              href: localizePath(`/products/${product.slug}`, locale),
+              action: product.name,
+            }] : [];
+          }),
+        ]}
+      />
+      <div className="shell flex flex-wrap justify-between gap-4 pt-8">
+        <p className="type-heading">{studio.slogan}</p>
+        <Link href={localizePath("/roadmap", locale)} className="link-quiet">{t.seeRoadmap}</Link>
+      </div>
 
       {/* Philosophy */}
       <section className="shell grid gap-10 py-24 md:grid-cols-2 md:py-32">

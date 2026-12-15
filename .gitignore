@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# deploy environment files (templates are committed as deploy/env.example)
+deploy/.env*
+
+# playwright
+/test-results/
+/playwright-report/

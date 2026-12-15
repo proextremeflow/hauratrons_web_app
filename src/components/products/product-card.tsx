@@ -1,9 +1,9 @@
 import Link from "next/link";
-import type { Product } from "@/data/types";
+import type { ProductView } from "@/i18n/content";
 import { StatusTag } from "./status-tag";
 
 type ProductCardProps = {
-  product: Product;
+  product: ProductView;
   /** Flagship products get more room and their current capabilities. */
   size?: "feature" | "compact";
   headingLevel?: "h2" | "h3";
@@ -25,10 +25,10 @@ export function ProductCard({ product, size = "compact", headingLevel = "h3" }: 
         className="absolute right-0 top-0 size-5 border-b border-l border-line bg-obsidian transition-colors group-hover:border-bronze/60"
         style={{ clipPath: "polygon(0 0, 100% 100%, 0 100%)" }}
       />
-      <StatusTag status={product.status} />
+      <StatusTag status={product.statusView} />
       <Heading className={`type-heading mt-4 ${feature ? "text-3xl md:text-4xl" : "text-2xl"}`}>
         <Link
-          href={`/products/${product.slug}`}
+          href={product.href}
           className="after:absolute after:inset-0 group-hover:text-bronze"
         >
           {product.name}

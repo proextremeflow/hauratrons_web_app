@@ -116,17 +116,20 @@ export const roadmap: RoadmapPhase[] = [
 /** Newest first. */
 export const devlog: DevlogEntry[] = [
   {
+    id: "portal-online",
     date: "2026-12-06",
     title: "The studio portal goes online",
     body: "First version of this website: the product catalog, studio pages and the groundwork for a private Mission Control.",
   },
   {
+    id: "plot-armor-will",
     date: "2026-12-05",
     title: "Plot Armor: will, breaking and adaptive music",
     product: "plot-armor",
     body: "Units now have Will. Pressure wears it down, and at zero the unit breaks and its commander loses credibility. Hidden reactions and bluffs arrived in the main mode, and the battle music became adaptive: four synchronized layers follow the tension of the fight.",
   },
   {
+    id: "lunaguard-phantom-grid",
     date: "2026-12-05",
     title: "LunaGuard meets Phantom Grid",
     product: "lunaguard",

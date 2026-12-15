@@ -1,0 +1,89 @@
+name: rollback
+
+# Manual only. Redeploys the release that was live before the current one,
+# using the state kept on the server by deploy/deploy.sh. Same approval rules
+# as deploy.yml: owner only, name confirmed, environment reviewers.
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to roll back
+        type: choice
+        options: [staging, production]
+        required: true
+      confirm:
+        description: Type the environment name again to confirm
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ENVIRONMENT: ${{ inputs.environment }}
+      CONFIRM: ${{ inputs.confirm }}
+      ACTOR: ${{ github.actor }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      - name: Only the owner may roll back, and only when confirmed
+        run: |
+          [ "$ACTOR" = "$OWNER" ] || { echo "only $OWNER may run this workflow"; exit 1; }
+          [ "$CONFIRM" = "$ENVIRONMENT" ] || { echo "confirmation does not match the environment"; exit 1; }
+
+  rollback:
+    name: roll back
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ inputs.environment }}
+    env:
+      ENVIRONMENT: ${{ inputs.environment }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+    steps:
+      - name: Check that the environment is configured
+        run: |
+          for name in SITE_URL DEPLOY_HOST DEPLOY_USER DEPLOY_PATH; do
+            eval "value=\${$name}"
+            [ -n "$value" ] || { echo "environment variable $name is not set for $ENVIRONMENT"; exit 1; }
+          done
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Redeploy the previous release
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "cd '$DEPLOY_PATH' && sh deploy/deploy.sh 'deploy/.env.$ENVIRONMENT' --previous"
+
+      - name: Verify from outside
+        run: |
+          for _ in $(seq 1 15); do
+            body=$(curl -fsS --max-time 10 "$SITE_URL/api/health" || true)
+            case "$body" in *'"status":"ok"'*) echo "live: $body"; exit 0 ;; esac
+            sleep 4
+          done
+          echo "$SITE_URL is not healthy after the rollback"; exit 1
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

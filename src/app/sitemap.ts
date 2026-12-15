@@ -1,19 +1,27 @@
 import type { MetadataRoute } from "next";
-import { navigation } from "@/data/navigation";
 import { products } from "@/data/products";
+import { locales } from "@/i18n/config";
+import { allPaths, alternatesFor, localizePath } from "@/i18n/routes";
 import { siteUrl } from "@/lib/site";
 
+/** Every page in every language; each entry lists the page in all languages. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
-  const pages = navigation.map((item) => ({
-    url: new URL(item.href, base).toString(),
-    changeFrequency: "weekly" as const,
-    priority: item.href === "/" ? 1 : 0.7,
-  }));
-  const productPages = products.map((product) => ({
-    url: new URL(`/products/${product.slug}`, base).toString(),
-    changeFrequency: "monthly" as const,
-    priority: product.flagship ? 0.8 : 0.5,
-  }));
-  return [...pages, ...productPages];
+  const absolute = (path: string) => new URL(path, base).toString();
+  const flagships = new Set(
+    products.filter((product) => product.flagship).map((product) => `/products/${product.slug}`),
+  );
+
+  return allPaths.flatMap((path) => {
+    const product = path.startsWith("/products/");
+    const languages = Object.fromEntries(
+      Object.entries(alternatesFor(path, "en").languages).map(([key, value]) => [key, absolute(value)]),
+    );
+    return locales.map((locale) => ({
+      url: absolute(localizePath(path, locale)),
+      changeFrequency: product ? ("monthly" as const) : ("weekly" as const),
+      priority: path === "/" ? 1 : flagships.has(path) ? 0.8 : product ? 0.5 : 0.7,
+      alternates: { languages },
+    }));
+  });
 }

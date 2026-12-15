@@ -1,31 +1,49 @@
-# Hauratrons portal: multi-stage build of the Next.js standalone server.
-# NEXT_PUBLIC_SITE_URL is inlined at build time, so pass it as a build argument.
-FROM node:22-alpine AS deps
+# syntax=docker/dockerfile:1
+#
+# Production image for the Hauratrons web app (Next.js standalone output).
+# Build:  docker build -t hauratrons-web:local \
+#           --build-arg NEXT_PUBLIC_SITE_URL=https://example.com .
+#
+# NEXT_PUBLIC_* values are inlined at build time, so they are build arguments,
+# not runtime variables. APP_VERSION is read at runtime by /api/health.
+
+ARG NODE_VERSION=22
+
+FROM node:${NODE_VERSION}-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm ci
 
-FROM node:22-alpine AS build
+FROM node:${NODE_VERSION}-alpine AS build
 WORKDIR /app
-ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
-ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
-    NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-# public/ may be empty, and git does not track empty folders.
-RUN mkdir -p public && npm run build
+ARG NEXT_PUBLIC_SITE_URL
+ARG NEXT_PUBLIC_CONTACT_EMAIL
+ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL} \
+    NEXT_PUBLIC_CONTACT_EMAIL=${NEXT_PUBLIC_CONTACT_EMAIL}
+# `postbuild` copies .next/static into .next/standalone.
+RUN npm run build
 
-FROM node:22-alpine AS run
-WORKDIR /app
+FROM node:${NODE_VERSION}-alpine AS runtime
+ARG APP_VERSION=dev
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
-    HOSTNAME=0.0.0.0
-COPY --from=build --chown=node:node /app/.next/standalone ./
-COPY --from=build --chown=node:node /app/.next/static ./.next/static
-COPY --from=build --chown=node:node /app/public ./public
-USER node
+    HOSTNAME=0.0.0.0 \
+    APP_VERSION=${APP_VERSION}
+WORKDIR /app
+
+# Fixed non-root identity so volume and tmpfs ownership is predictable.
+RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app -H -s /sbin/nologin app
+
+COPY --from=build --chown=10001:10001 /app/.next/standalone ./
+USER 10001:10001
+
 EXPOSE 3000
-HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
-  CMD wget -qO- http://127.0.0.1:3000/ >/dev/null || exit 1
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+
 CMD ["node", "server.js"]

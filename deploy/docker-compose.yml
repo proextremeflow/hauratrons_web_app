@@ -8,7 +8,8 @@ services:
       context: ..
       args:
         NEXT_PUBLIC_SITE_URL: ${PORTAL_URL:-https://hauratrons.51-161-178-207.sslip.io}
-    image: hauratrons-portal:1
+        APP_VERSION: ${APP_VERSION:-dev}
+    image: ${PORTAL_IMAGE:-hauratrons-portal:1}
     restart: unless-stopped
     environment:
       MISSION_CONTROL_ENABLED: "false"
@@ -19,7 +20,7 @@ services:
     read_only: true
     tmpfs:
       - /tmp
-      - /app/.next/cache
+      - /app/.next/cache:uid=10001,gid=10001,mode=0700
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]

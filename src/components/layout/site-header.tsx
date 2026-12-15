@@ -2,24 +2,46 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { HauratronsMark } from "@/components/brand/hauratrons-mark";
-import { navigation } from "@/data/navigation";
+import { LanguageSelector } from "@/components/layout/language-selector";
+import type { NavItem } from "@/data/navigation";
+import type { Locale } from "@/i18n/config";
+import { knownPath, localizePath } from "@/i18n/routes";
 
-function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-}
+type SiteHeaderProps = {
+  locale: Locale;
+  navigation: NavItem[];
+  labels: {
+    home: string;
+    primary: string;
+    allSections: string;
+    close: string;
+    language: string;
+    languages: string;
+  };
+};
 
-export function SiteHeader() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+export function SiteHeader({ locale, navigation, labels }: SiteHeaderProps) {
+  // Unknown addresses have no active entry, exactly as in the prerendered 404 page.
+  const path = knownPath(usePathname());
+  const home = localizePath("/", locale);
+  const isActive = (href: string) => {
+    if (path === null) return false;
+    const own = localizePath(path, locale);
+    return own === href || (href !== home && own.startsWith(`${href}/`));
+  };
+  // One panel at a time: opening the menu closes the language list and the other way round.
+  const [panel, setPanel] = useState<"menu" | "language" | null>(null);
+  const open = panel === "menu";
+  const setLanguageOpen = useCallback((value: boolean) => setPanel(value ? "language" : null), []);
   const panelId = useId();
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") setPanel(null);
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -31,29 +53,29 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-obsidian/85 backdrop-blur-md">
-      <div className="shell flex h-16 items-center justify-between gap-6">
+      <div className="shell flex h-16 items-center justify-between gap-4 xl:gap-6">
         <Link
-          href="/"
+          href={home}
           className="flex items-center gap-3"
-          onClick={() => setOpen(false)}
-          aria-label="Hauratrons Interactive A.I. Studio, home"
+          onClick={() => setPanel(null)}
+          aria-label={labels.home}
         >
           <HauratronsMark className="size-8" />
           <span className="type-heading text-[1.05rem]">Hauratrons</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
+        <nav aria-label={labels.primary} className="hidden xl:block">
+          <ul className="flex items-center gap-5 2xl:gap-7">
             {navigation
               .filter((item) => item.primary)
               .map((item) => {
-                const active = isActive(pathname, item.href);
+                const active = isActive(item.href);
                 return (
                   <li key={item.href}>
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`text-[0.95rem] transition-colors ${
+                      className={`whitespace-nowrap text-[0.95rem] transition-colors ${
                         active ? "text-bronze" : "text-ivory-soft hover:text-ivory"
                       }`}
                     >
@@ -65,16 +87,25 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <button
-          type="button"
-          className="flex items-center gap-2 text-[0.95rem] text-ivory-soft hover:text-ivory"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
-          <span>{open ? "Close" : "All sections"}</span>
-        </button>
+        <div className="flex items-center gap-4 sm:gap-6">
+          <LanguageSelector
+            locale={locale}
+            label={labels.language}
+            listLabel={labels.languages}
+            open={panel === "language"}
+            onOpenChange={setLanguageOpen}
+          />
+          <button
+            type="button"
+            className="flex min-h-11 min-w-6 items-center gap-2 whitespace-nowrap text-[0.95rem] text-ivory-soft hover:text-ivory"
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => setPanel(open ? null : "menu")}
+          >
+            {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+            <span className="max-sm:sr-only">{open ? labels.close : labels.allSections}</span>
+          </button>
+        </div>
       </div>
 
       <div
@@ -82,15 +113,15 @@ export function SiteHeader() {
         hidden={!open}
         className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-obsidian"
       >
-        <nav aria-label="All sections" className="shell py-10">
+        <nav aria-label={labels.allSections} className="shell py-10">
           <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {navigation.map((item) => {
-              const active = isActive(pathname, item.href);
+              const active = isActive(item.href);
               return (
                 <li key={item.href} className="border-b border-line">
                   <Link
                     href={item.href}
-                    onClick={() => setOpen(false)}
+                    onClick={() => setPanel(null)}
                     aria-current={active ? "page" : undefined}
                     className="group block py-5"
                   >

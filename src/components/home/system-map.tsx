@@ -1,5 +1,6 @@
-import { getProduct } from "@/data/products";
-import type { Product } from "@/data/types";
+import type { Locale } from "@/i18n/config";
+import { getContent } from "@/i18n/content";
+import { getDictionary } from "@/i18n/dictionaries";
 import { ProductCard } from "@/components/products/product-card";
 
 type LinkState = "today" | "planned";
@@ -10,11 +11,14 @@ type LinkState = "today" | "planned";
  */
 function Connector({
   label,
+  note,
   state,
   orientation,
   className = "",
 }: {
   label: string;
+  /** The state in words, for screen readers. */
+  note: string;
   state: LinkState;
   orientation: "row" | "column";
   className?: string;
@@ -32,7 +36,7 @@ function Connector({
       <span aria-hidden className={segment} />
       <span className="type-meta max-w-36 py-2 text-center">
         {label}
-        <span className="sr-only">{state === "today" ? " (exists today)" : " (planned)"}</span>
+        <span className="sr-only"> {note}</span>
       </span>
       <span aria-hidden className={`${segment} ${row ? "lg:hidden" : ""}`} />
     </div>
@@ -43,31 +47,34 @@ function Connector({
  * How the flagship products depend on each other. Solid lines are
  * connections that exist today; dashed lines are planned.
  */
-export function SystemMap() {
+export function SystemMap({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).map;
+  const { products } = getContent(locale);
   const [plotArmor, resonance, lunaguard, phantomGrid] = [
     "plot-armor",
     "resonance-engine",
     "lunaguard",
     "phantom-grid",
-  ].map((slug) => getProduct(slug)) as Product[];
+  ].map((slug) => products.find((product) => product.slug === slug)!);
 
   return (
     <div className="grid lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
       <ProductCard product={plotArmor} size="feature" />
-      <Connector label="Adaptive music, today" state="today" orientation="row" />
+      <Connector label={t.music} note={t.today} state="today" orientation="row" />
       <ProductCard product={resonance} size="feature" />
-      <Connector label="Operator recommendations, planned" state="planned" orientation="row" />
+      <Connector label={t.recommendations} note={t.planned} state="planned" orientation="row" />
       <ProductCard product={lunaguard} size="feature" />
 
       <Connector
-        label="Simulated events, today"
+        label={t.events}
+        note={t.today}
         state="today"
         orientation="column"
         className="lg:col-start-5"
       />
 
       <p className="type-meta order-last mt-6 lg:order-none lg:col-span-4 lg:mt-0 lg:self-end lg:pb-2 lg:pr-10 lg:text-right">
-        Solid lines exist today. Dashed lines are planned.
+        {t.legend}
       </p>
       <ProductCard product={phantomGrid} />
     </div>

@@ -45,3 +45,12 @@ test("with reduced motion the neurons stand still and still answer the pointer",
   await page.mouse.move(250, 300);
   await expect.poll(() => brightness(page, 250, 300)).toBeGreaterThan(dark * 1.2);
 });
+
+test("the network lights up under a moving pointer and fades once the pointer rests", async ({ page }) => {
+  await page.goto("/");
+  await expect.poll(async () => (await picture(page)).length).toBeGreaterThan(5000);
+  const asleep = await brightness(page, 250, 300);
+  for (let i = 0; i <= 10; i++) await page.mouse.move(200 + i * 5, 300);
+  await expect.poll(() => brightness(page, 250, 300), { intervals: [50] }).toBeGreaterThan(asleep * 1.5);
+  await expect.poll(() => brightness(page, 250, 300), { timeout: 12_000 }).toBeLessThan(asleep * 1.25);
+});

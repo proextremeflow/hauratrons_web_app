@@ -148,3 +148,14 @@ At the owner's request the mood slider is removed and the visitor picks one of t
 | End-to-end and accessibility, all pages in all three looks | `npm run e2e` | 1404 passed, 0 failed, 154 skipped by design |
 
 Axe measures contrast against the plain page colour; text over the artwork was checked by eye on desktop and phone screenshots. Not verified: Firefox, Safari, real phones.
+
+## Neural tissue, sparks and birds (2026-12-15)
+
+The golden network is now made of nerve cells with branching dendrites and axons. It is barely visible at rest, lights up as an impulse under a moving pointer and fades after the pointer stops; now and then a cell fires by itself, so phones see it too. Behind it fly sparks (cinema), birds in a V (heaven) or rain (limbo). Nothing moves by itself under reduced motion.
+
+| Check | Command | Result |
+|---|---|---|
+| Lint, typecheck, unit tests, build | `npm run check` | exit 0; 97 tests passed |
+| End-to-end and accessibility | `playwright test` on port 3217, because 3210 was in use | 1406 passed, 0 failed, 154 skipped by design |
+
+Headless Chrome on the development PC kept the full refresh rate, also at phone size with the processor slowed down six times. Not verified: Firefox, Safari, real phones, battery use.

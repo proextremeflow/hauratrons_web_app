@@ -1,19 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { mountMood } from "./mood.mjs";
+import { useEffect, useRef, useState } from "react";
 
 type Scene = { name: string; description: string; href: string; action: string };
 
-export function Cinema({ title, scenes }: { title: string; scenes: Scene[] }) {
+export function Cinema({ locale, title, scenes }: { locale: string; title: string; scenes: Scene[] }) {
   const [index, setIndex] = useState(0);
+  const host = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (host.current) return mountMood(host.current, locale);
+  }, [locale]);
   const scene = scenes[index];
   return (
-    <section className="cinema" data-scene={index} onPointerMove={(event) => {
-      const box = event.currentTarget.getBoundingClientRect();
-      event.currentTarget.style.setProperty("--light-x", event.clientX - box.left + "px");
-      event.currentTarget.style.setProperty("--light-y", event.clientY - box.top + "px");
-    }}>
+    <section className="cinema" ref={host}>
       <div className="shell cinema-content">
         <div aria-live="polite">
           <p className="type-meta">{title}</p>

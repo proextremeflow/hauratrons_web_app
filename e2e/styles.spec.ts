@@ -25,7 +25,7 @@ test("the hero switches the look, and it lasts on other pages and languages", as
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("html")).toHaveCSS("background-color", background[style]);
-    await expect(page.locator("canvas.neurons")).toHaveCount(1);
+    await expect(page.locator("canvas.ambience")).toHaveCount(1);
     expect(await stored(page)).toBe(style);
   }
   await page.goto("/pl/status");

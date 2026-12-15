@@ -39,9 +39,9 @@ The portal has three looks and the visitor picks one: **cinema** (red and black,
 | Bronze | `#ff635a` | `#1b5c9e` | `#ecc470` | the single accent: actions, emphasis, focus ring |
 | Ivory | `#f4f1ee` | `#12253b` | `#f0f2f1` | text (dark in heaven) |
 | Signal | `#8aa0ae` | `#2f7fb5` | `#b3c8d4` | reserved for "exists today" status markers |
-| Neuron | `#cdb377` | `#b07d1c` | `#e2bb66` | gold of the neural network and the mark, shared by all looks |
+| Gold | `#cdb377` | `#b07d1c` | `#e2bb66` | the mark and the chosen option, shared by all looks |
 
-The token names keep their original meaning, not their hue. `src/lib/visual-style.ts` owns the list of looks, the stored choice (local storage, `hauratrons.style`) and the small script in the document head that restores it before the first paint. `StyleSwitch` is in the hero, in the header and, on phones, in the menu. The neural network (`src/components/home/neurons.mjs`) is grown once per window size: cell bodies, branching dendrites and axons between cells. A moving pointer sends an impulse outwards along the branches; it fades once the pointer rests. It reads its gold from the tokens. `--ambience` names what moves behind it (`src/components/home/ambience.mjs`): sparks in cinema, a V of birds in heaven, rain in limbo. Under reduced motion none of these move. The artwork of each look is chosen by `--art` in `globals.css`; files are in `public/art/`.
+The token names keep their original meaning, not their hue. `src/lib/visual-style.ts` owns the list of looks, the stored choice (local storage, `hauratrons.style`) and the small script in the document head that restores it before the first paint. `StyleSwitch` is in the hero, in the header and, on phones, in the menu. `--ambience` names what moves behind the text of the hero and of product headers (`src/components/home/ambience.mjs`): sparks in cinema, birds in a V in heaven, rain in limbo. Under reduced motion none of it is drawn. The artwork of each look is chosen by `--art` in `globals.css`; files are in `public/art/`.
 
 Typography uses one family, Archivo, along its width axis. Display text is set expanded (`.type-display`, 125%), headings slightly expanded (`.type-heading`), metadata condensed (`.type-meta`), and body text at normal width.
 

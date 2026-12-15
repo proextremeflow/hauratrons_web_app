@@ -69,7 +69,7 @@ Still open:
 
 ## Three shared visual styles
 
-Owner's decision of 2026-12-15. The same three styles apply to every studio app on the server, and the golden neural network joins them. The mood slider is gone.
+Owner's decision of 2026-12-15. The same three styles apply to every studio app on the server. The mood slider is gone. An interactive neural network was tried and removed the same day, because it made texts harder to read; sparks, birds and rain stay.
 
 | Style | Look |
 |---|---|

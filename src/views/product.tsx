@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { NeuralField } from "@/components/home/neural-field";
+import { AmbienceField } from "@/components/home/ambience-field";
 import { OpenProduct } from "@/components/products/open-product";
 import { ReleaseNote } from "@/components/products/release-note";
 import { StatusTag } from "@/components/products/status-tag";
@@ -26,7 +26,7 @@ export function ProductView({ slug, locale }: { slug: string; locale: Locale }) 
   return (
     <article>
       <header data-product={slug} className="product-cinema shell border-b border-line pb-14 pt-16 md:pt-24">
-        <NeuralField />
+        <AmbienceField />
         <nav aria-label={t.breadcrumb} className="type-meta mb-10">
           <Link href={localizePath("/products", locale)} className="link-quiet hover:text-ivory">
             {dictionary.products.title}

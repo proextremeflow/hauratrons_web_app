@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { StyleSwitch, type StyleLabels } from "@/components/layout/style-switch";
-import { NeuralField } from "./neural-field";
+import { AmbienceField } from "./ambience-field";
 import { useState } from "react";
 
 type Scene = { name: string; description: string; href: string; action: string };
@@ -12,7 +12,7 @@ export function Cinema({ title, scenes, styles }: { title: string; scenes: Scene
   const scene = scenes[index];
   return (
     <section className="cinema" data-scene={index}>
-      <NeuralField />
+      <AmbienceField />
       <div className="shell cinema-content">
         <div aria-live="polite">
           <p className="type-meta">{title}</p>

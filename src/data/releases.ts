@@ -8,8 +8,7 @@ import type { Release, ReleaseStage } from "./types";
  *
  * - Every product has exactly one product-level record.
  * - `url` is allowed only for `deployed` and `production-verified`, and only
- *   after the address was checked to respond. No address has been checked
- *   for this file yet, so there are none.
+ *   after the address was checked to respond.
  * - `production-verified` needs an end-to-end check on the live address,
  *   recorded in `evidence`.
  * - Upgrade a stage only with evidence, and update `checkedOn`.
@@ -38,9 +37,11 @@ export const releases: Release[] = [
   },
   {
     product: "lunaguard",
-    stage: "in-development",
-    evidence: "Prototype tested against simulated sites. Not deployed for any customer.",
-    checkedOn: "2026-12-11",
+    stage: "deployed",
+    evidence:
+      "Prototype running on the studio's own server with simulated data. Signing in needs an operator token. Not deployed for any customer.",
+    url: "https://lunaguard.51-161-178-207.sslip.io/#/safety",
+    checkedOn: "2026-12-15",
   },
   {
     product: "phantom-grid",

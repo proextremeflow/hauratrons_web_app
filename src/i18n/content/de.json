@@ -289,7 +289,7 @@
     "plot-armor": "Spielbare Alpha im Studio. Spielern wird noch keine Version angeboten.",
     "plot-armor/Plot Armor PC": "Die Prototypen in der Unreal Engine werden zusammengeführt. Keine öffentliche Version.",
     "plot-armor/Plot Armor Mobile": "Die kontinuierliche Integration hat am 10. Dezember 2026 ein Android-Testpaket erzeugt. Tests auf echten Telefonen stehen noch aus, und das Paket ist nicht veröffentlicht.",
-    "lunaguard": "Prototyp, an simulierten Standorten getestet. Bei keinem Kunden im Einsatz.",
+    "lunaguard": "Der Prototyp läuft auf dem eigenen Server des Studios mit simulierten Daten. Für die Anmeldung ist ein Operator-Token nötig. Bei keinem Kunden im Einsatz.",
     "phantom-grid": "Prototyp einer Simulation zum Testen von LunaGuard. Keine öffentliche Version.",
     "resonance-engine": "Ein Demonstrator in Plot Armor. Der gemeinsame Kern ist noch nicht gebaut.",
     "voice-lab": "Sprachaufnahmen für Plot Armor erstellt. Kein eigenständiges Werkzeug.",

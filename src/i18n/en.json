@@ -74,7 +74,7 @@
     ],
     "projects": "Laboratory projects",
     "private": "Private tools stay private",
-    "privateText": "The studio's command center and its AI agents do not run on this website and cannot be reached from it. This site is read-only: it has no login, no accounts and no way to start or control any agent."
+    "privateText": "The studio's command center and its AI agents do not run on this website. The AI Lab button only opens its separate sign-in page, which is for the studio. This site is read-only: it has no login, no accounts and no way to start or control any agent."
   },
   "devlog": {
     "title": "Devlog",

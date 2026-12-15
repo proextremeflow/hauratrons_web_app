@@ -126,3 +126,14 @@ The five colour tokens now follow the Plot Armor Android design (carbon, ivory, 
 | End-to-end and accessibility | `npm run e2e` | 926 passed, 0 failed, 154 skipped by design |
 
 Not verified: Firefox, Safari, real phones, battery use.
+
+## AI Lab link (2026-12-15)
+
+At the owner's request the AI Laboratory page and the AI Lab product page link to the AI Lab sign-in page. The AI Lab release record is now `deployed`, and the note about private tools says what the link does.
+
+| Check | Command | Result |
+|---|---|---|
+| Lint, typecheck, unit tests, build | `npm run check` | exit 0; 90 tests passed |
+| End-to-end and accessibility | `npm run e2e` | 932 passed, 0 failed, 154 skipped by design |
+
+The address answered 200. Signing in was not tested.

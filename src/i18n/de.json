@@ -74,7 +74,7 @@
     ],
     "projects": "Projekte des Labors",
     "private": "Private Werkzeuge bleiben privat",
-    "privateText": "Die Kommandozentrale des Studios und seine KI-Agenten laufen nicht auf dieser Website und sind von hier aus nicht erreichbar. Diese Website dient nur zum Lesen: Es gibt keine Anmeldung, keine Konten und keine Möglichkeit, Agenten zu starten oder zu steuern."
+    "privateText": "Die Kommandozentrale des Studios und seine KI-Agenten laufen nicht auf dieser Website. Der AI-Lab-Button öffnet nur die separate Anmeldeseite für das Studio. Diese Website dient nur zum Lesen: Es gibt keine Anmeldung, keine Konten und keine Möglichkeit, Agenten zu starten oder zu steuern."
   },
   "devlog": {
     "title": "Devlog",

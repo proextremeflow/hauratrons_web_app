@@ -42,7 +42,8 @@ describe("release status file", () => {
       expect(releaseStageMeta[release.stage].usable, release.product).toBe(true);
       const url = new URL(release.url);
       expect(url.protocol).toBe("https:");
-      // Administrative and agent services are never linked from the public site.
+      // Administrative and agent services are never linked from the public site. The one
+      // exception, chosen by the owner on 2026-12-15, is the sign-in page of the AI Lab.
       expect(url.hostname).not.toMatch(/^(ailab|admin|mission-control|agents?)\./);
     }
   });
@@ -58,8 +59,8 @@ describe("release status file", () => {
 
   it("claims only the addresses that were checked as deployed", () => {
     // Add a product here deliberately, after its public address was opened and
-    // seen to respond. LunaGuard: checked on 2026-12-15.
-    expect(getLiveReleases().map((release) => release.product)).toEqual(["lunaguard"]);
+    // seen to respond. LunaGuard and AI Lab: checked on 2026-12-15.
+    expect(getLiveReleases().map((release) => release.product)).toEqual(["lunaguard", "ai-lab"]);
   });
 });
 

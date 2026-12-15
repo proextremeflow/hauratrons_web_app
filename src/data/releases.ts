@@ -63,10 +63,11 @@ export const releases: Release[] = [
   },
   {
     product: "ai-lab",
-    stage: "in-development",
+    stage: "deployed",
     evidence:
-      "First version is under review; its automated tests passed in continuous integration on 10 December 2026. Used inside the studio only, not offered to the public.",
-    checkedOn: "2026-12-12",
+      "First version running on the studio's own server behind a sign-in page. Used inside the studio only, not offered to the public.",
+    url: "https://hauratrons-lab.51-161-178-207.sslip.io/",
+    checkedOn: "2026-12-15",
   },
   {
     product: "cyberdeck-x",

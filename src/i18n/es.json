@@ -74,7 +74,7 @@
     ],
     "projects": "Proyectos del laboratorio",
     "private": "Las herramientas privadas siguen siendo privadas",
-    "privateText": "El centro de mando del estudio y sus agentes de IA no se ejecutan en este sitio web ni se puede acceder a ellos desde aquí. El sitio es de solo lectura: no tiene inicio de sesión, cuentas ni forma alguna de iniciar o controlar agentes."
+    "privateText": "El centro de mando del estudio y sus agentes de IA no se ejecutan en este sitio web. El botón de AI Lab solo abre su página de inicio de sesión independiente, reservada al estudio. El sitio es de solo lectura: no tiene inicio de sesión, cuentas ni forma alguna de iniciar o controlar agentes."
   },
   "devlog": {
     "title": "Diario de desarrollo",

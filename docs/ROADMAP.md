@@ -66,3 +66,15 @@ Still open:
 - [ ] Agent report ingestion from pull requests
 - [ ] Local project status reported from studio machines over a private channel
 - [ ] Release and dependency overview across products
+
+## To do: three shared visual styles
+
+Owner's decision of 2026-12-15, **not started**. The same three styles apply to every studio app on the server: this portal, Midnight Protocol, LunaGuard and AI Lab.
+
+| Style | Meaning | Look |
+|---|---|---|
+| Heaven | porcelain and gold | white and gold, clouds, porcelain |
+| Hell | cinema | red and black, cinematic, industrial |
+| Limbo (third, added later) | concrete | grey concrete, industrial |
+
+To settle before starting: how a visitor switches styles, which one is the default, and whether the mood slider becomes that switch. In every style, text contrast must pass the existing accessibility tests, and LunaGuard's alarm colours must stay distinct from the accent colour.

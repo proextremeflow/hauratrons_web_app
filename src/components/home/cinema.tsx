@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { mountMood } from "./mood.mjs";
+import { NeuralField } from "./neural-field";
 import { useEffect, useRef, useState } from "react";
 
 type Scene = { name: string; description: string; href: string; action: string };
@@ -15,6 +16,7 @@ export function Cinema({ locale, title, scenes }: { locale: string; title: strin
   const scene = scenes[index];
   return (
     <section className="cinema" ref={host}>
+      <NeuralField />
       <div className="shell cinema-content">
         <div aria-live="polite">
           <p className="type-meta">{title}</p>

@@ -115,3 +115,14 @@ LunaGuard has a public address, so its release record is now `deployed` (not `pr
 | New test after its correction | `npx playwright test product-link` | 10 passed, 0 failed |
 
 The address answered 200 and the button opened the sign-in page. Signing in on the live address was not tested.
+
+## Golden neurons and the Plot Armor Android palette (2026-12-15)
+
+The five colour tokens now follow the Plot Armor Android design (carbon, ivory, brass, steel) in place of graphite and red. The home page and every product page have an interactive neural network: it drifts and fires signals by itself, gathers around the pointer and answers a click or a tap. With reduced motion it stands still and only lights up around the pointer. The mood slider stays. `docs/DATA_INVENTORY.md` now names the slider's local storage value, which it had denied.
+
+| Check | Command | Result |
+|---|---|---|
+| Lint, typecheck, unit tests, build | `npm run check` | exit 0; 90 tests passed |
+| End-to-end and accessibility | `npm run e2e` | 926 passed, 0 failed, 154 skipped by design |
+
+Not verified: Firefox, Safari, real phones, battery use.

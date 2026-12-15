@@ -34,11 +34,11 @@ Tokens live in `src/app/globals.css` under `@theme`.
 
 | Token | Value | Role |
 |---|---|---|
-| Obsidian | `#0c1016` | background |
-| Graphite | `#202832` | surfaces, decorative geometry |
-| Bronze | `#b9a17c` | the single accent: actions, emphasis, focus ring |
-| Ivory | `#e7e2d9` | text |
-| Signal | `#61877f` | reserved for "exists today" status markers |
+| Obsidian | `#0f1012` | background |
+| Graphite | `#2a2c30` | surfaces, decorative geometry |
+| Bronze | `#cdb377` | the single accent: actions, emphasis, focus ring |
+| Ivory | `#e8e0cc` | text |
+| Signal | `#8aa0ae` | reserved for "exists today" status markers |
 
 Typography uses one family, Archivo, along its width axis. Display text is set expanded (`.type-display`, 125%), headings slightly expanded (`.type-heading`), metadata condensed (`.type-meta`), and body text at normal width.
 

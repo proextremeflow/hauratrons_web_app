@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { areas, getProductsByArea } from "./areas";
 import { navigation } from "./navigation";
 import { getProduct, products } from "./products";
-import { getRelease, releases, releaseStageMeta } from "./releases";
+import { getLiveReleases, getRelease, releases, releaseStageMeta } from "./releases";
 
 describe("release status file", () => {
   it("has exactly one product-level record per product", () => {
@@ -56,10 +56,10 @@ describe("release status file", () => {
     }
   });
 
-  it("claims nothing as deployed yet", () => {
-    // No public address has been checked. Flip this test deliberately, with
-    // evidence in the record, when the first release goes live.
-    expect(releases.filter((release) => releaseStageMeta[release.stage].usable)).toEqual([]);
+  it("claims only the addresses that were checked as deployed", () => {
+    // Add a product here deliberately, after its public address was opened and
+    // seen to respond. LunaGuard: checked on 2026-12-15.
+    expect(getLiveReleases().map((release) => release.product)).toEqual(["lunaguard"]);
   });
 });
 

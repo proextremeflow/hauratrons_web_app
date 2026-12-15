@@ -103,3 +103,15 @@ Current Chrome no longer knows the `bluetooth` and `browsing-topics` features an
 | End-to-end and accessibility | `npm run e2e` | 910 passed, 0 failed, 154 skipped by design |
 
 Open: the CI job "dependency review" fails because the dependency graph is turned off in the repository settings, which only the owner changes.
+
+## LunaGuard address and button (2026-12-15)
+
+LunaGuard has a public address, so its release record is now `deployed` (not `production-verified`) and its product page shows a clear button in all four languages. Any product whose record has an address gets the same button.
+
+| Check | Command | Result |
+|---|---|---|
+| Lint, typecheck, unit tests, build | `npm run check` | exit 0; 90 tests passed |
+| End-to-end and accessibility | `npm run e2e` | 914 passed, 6 failed, 154 skipped by design; all 6 were the new test matching two links |
+| New test after its correction | `npx playwright test product-link` | 10 passed, 0 failed |
+
+The address answered 200 and the button opened the sign-in page. Signing in on the live address was not tested.

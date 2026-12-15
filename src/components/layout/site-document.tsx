@@ -24,7 +24,7 @@ export function siteMetadata(locale: Locale): Metadata {
   };
 }
 
-export const siteViewport: Viewport = { themeColor: "#0c1016", colorScheme: "dark" };
+export const siteViewport: Viewport = { themeColor: "#0f1012", colorScheme: "dark" };
 
 /** The whole HTML document around a page, in one language. */
 export function SiteDocument({ locale, children }: { locale: Locale; children: ReactNode }) {

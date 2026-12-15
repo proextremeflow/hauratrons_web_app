@@ -92,3 +92,14 @@ The end-to-end suite now visits all 29 pages in all four languages (116 addresse
 Defect found and fixed: the proxy rewrite for unknown products stopped returning status 404 (it returned 200). Every unknown address now gets a real 404.
 
 Not verified: Firefox, Safari, real phones, screen readers, and a review of the Polish, German and Spanish texts by native speakers.
+
+## Permissions-Policy and current Chrome (2026-12-15)
+
+Current Chrome no longer knows the `bluetooth` and `browsing-topics` features and logged a console error on every page, which failed the end-to-end suite in CI. Both entries were removed from the header; the site uses neither and loads no third-party code.
+
+| Check | Command | Result |
+|---|---|---|
+| Lint, typecheck, unit tests, build | `npm run check` | 10 files, 90 tests passed |
+| End-to-end and accessibility | `npm run e2e` | 910 passed, 0 failed, 154 skipped by design |
+
+Open: the CI job "dependency review" fails because the dependency graph is turned off in the repository settings, which only the owner changes.

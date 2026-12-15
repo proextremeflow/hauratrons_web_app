@@ -42,7 +42,7 @@ export function securityHeaders({ development }: { development: boolean }): Head
     {
       key: "Permissions-Policy",
       value:
-        "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), browsing-topics=()",
+        "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=()",
     },
     { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   ];

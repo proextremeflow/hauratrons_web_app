@@ -16,6 +16,19 @@ for (const [path, name] of [
   });
 }
 
+for (const [path, name] of [
+  ["/ai-laboratory", "Open Hauratrons AI Lab"],
+  ["/pl/ai-laboratory", "Otwórz Hauratrons AI Lab"],
+  ["/pl/products/ai-lab", "Otwórz Hauratrons AI Lab"],
+] as const) {
+  test(`${path} offers a clear way to the AI Lab sign-in page`, async ({ page }) => {
+    await page.goto(path);
+    const button = page.getByRole("main").getByRole("link", { name, exact: true });
+    await expect(button).toBeVisible();
+    await expect(button).toHaveAttribute("href", "https://hauratrons-lab.51-161-178-207.sslip.io/");
+  });
+}
+
 test("a product without a public address offers no such button", async ({ page }) => {
   await page.goto("/products/phantom-grid");
   await expect(page.getByRole("link", { name: "Open Phantom Grid" })).toHaveCount(0);

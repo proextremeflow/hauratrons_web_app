@@ -74,7 +74,7 @@
     ],
     "projects": "Projekty laboratorium",
     "private": "Narzędzia prywatne pozostają prywatne",
-    "privateText": "Centrum dowodzenia studia i jego agenci AI nie działają na tej stronie i nie da się do nich stąd dostać. Strona służy tylko do czytania: nie ma logowania, kont ani możliwości uruchamiania czy sterowania agentami."
+    "privateText": "Centrum dowodzenia studia i jego agenci AI nie działają na tej stronie. Przycisk AI Lab otwiera tylko jego osobną stronę logowania, przeznaczoną dla studia. Ta strona służy tylko do czytania: nie ma logowania, kont ani możliwości uruchamiania czy sterowania agentami."
   },
   "devlog": {
     "title": "Dziennik prac",

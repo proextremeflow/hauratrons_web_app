@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NeuralField } from "@/components/home/neural-field";
+import { OpenProduct } from "@/components/products/open-product";
 import { ReleaseNote } from "@/components/products/release-note";
 import { StatusTag } from "@/components/products/status-tag";
 import type { Locale } from "@/i18n/config";
@@ -43,15 +44,7 @@ export function ProductView({ slug, locale }: { slug: string; locale: Locale }) 
           {product.tagline}
         </p>
         <p className="prose-measure mt-6 text-lg text-ivory-soft">{product.summary}</p>
-        {release?.url ? (
-          <a
-            href={release.url}
-            rel="noopener"
-            className="mt-10 inline-block bg-bronze px-8 py-4 text-lg font-semibold text-obsidian hover:bg-ivory"
-          >
-            {format(t.open, { host: product.name })} <span aria-hidden>↗</span>
-          </a>
-        ) : null}
+        <OpenProduct slug={slug} locale={locale} />
       </header>
 
       <div className="shell grid gap-16 py-16 lg:grid-cols-[2fr_1fr]">

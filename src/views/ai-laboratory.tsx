@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AreaView } from "@/components/areas/area-view";
 import { PageIntro } from "@/components/layout/page-intro";
+import { OpenProduct } from "@/components/products/open-product";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { richText } from "@/i18n/rich-text";
@@ -13,13 +14,16 @@ export function AiLaboratoryView({ locale }: { locale: Locale }) {
       <PageIntro
         title={t.title}
         lead={
-          <p>
-            {richText(t.lead, (label) => (
-              <Link href={localizePath("/products/resonance-engine", locale)} className="link-quiet text-ivory">
-                {label}
-              </Link>
-            ))}
-          </p>
+          <>
+            <p>
+              {richText(t.lead, (label) => (
+                <Link href={localizePath("/products/resonance-engine", locale)} className="link-quiet text-ivory">
+                  {label}
+                </Link>
+              ))}
+            </p>
+            <OpenProduct slug="ai-lab" locale={locale} />
+          </>
         }
       />
       <section aria-labelledby="method" className="shell border-b border-line py-16">

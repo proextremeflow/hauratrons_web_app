@@ -293,7 +293,7 @@
     "phantom-grid": "Prototyp einer Simulation zum Testen von LunaGuard. Keine öffentliche Version.",
     "resonance-engine": "Ein Demonstrator in Plot Armor. Der gemeinsame Kern ist noch nicht gebaut.",
     "voice-lab": "Sprachaufnahmen für Plot Armor erstellt. Kein eigenständiges Werkzeug.",
-    "ai-lab": "Die erste Version wird geprüft; ihre automatisierten Tests haben am 10. Dezember 2026 in der kontinuierlichen Integration bestanden. Nur intern im Studio genutzt, nicht öffentlich angeboten.",
+    "ai-lab": "Die erste Version läuft auf dem eigenen Server des Studios hinter einer Anmeldeseite. Nur intern im Studio genutzt, nicht öffentlich angeboten.",
     "cyberdeck-x": "Nur ein Konzept. Es wurde noch keine Hardware gebaut.",
     "neurovr-biofeedback": "Früher Forschungscode. Kein Medizinprodukt.",
     "inglisz": "Nur ein Konzept.",

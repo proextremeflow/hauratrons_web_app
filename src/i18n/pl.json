@@ -9,7 +9,8 @@
     "allSections": "Wszystkie działy",
     "close": "Zamknij",
     "language": "Język: {language}. Zmień język",
-    "languages": "Wybierz język"
+    "languages": "Wybierz język",
+    "styles": { "group": "Styl strony", "cinema": "Kino", "heaven": "Niebo", "limbo": "Limbo" }
   },
   "footer": {
     "studio": "Studio",
@@ -247,7 +248,7 @@
         "items": [
           "Nie ma kont użytkowników ani logowania.",
           "Nie ma formularzy zbierających dane.",
-          "Nie ustawia plików cookie. Wybrany język jest częścią adresu strony i nigdzie go nie zapisujemy.",
+          "Nie ustawia plików cookie. Wybrany język jest częścią adresu strony i nigdzie go nie zapisujemy. Wybrany styl wyglądu zapamiętuje tylko przeglądarka i nigdzie go nie wysyła.",
           "Nie używa analityki, reklam ani skryptów śledzących.",
           "Nie ładuje czcionek, skryptów ani treści z innych serwisów. Czcionki pochodzą z tej strony."
         ]

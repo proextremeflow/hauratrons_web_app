@@ -137,3 +137,14 @@ At the owner's request the AI Laboratory page and the AI Lab product page link t
 | End-to-end and accessibility | `npm run e2e` | 932 passed, 0 failed, 154 skipped by design |
 
 The address answered 200. Signing in was not tested.
+
+## Three visual styles (2026-12-15)
+
+At the owner's request the mood slider is removed and the visitor picks one of three looks for the whole portal: cinema (red and black, default), heaven (white and blue) or limbo (grey, rainy concrete). The golden neural network is the same in all three; limbo adds falling rain, which is not drawn under reduced motion. The choice stays in the browser's local storage and the privacy notice says so.
+
+| Check | Command | Result |
+|---|---|---|
+| Lint, typecheck, unit tests, build | `npm run check` | exit 0; 93 tests passed |
+| End-to-end and accessibility, all pages in all three looks | `npm run e2e` | 1404 passed, 0 failed, 154 skipped by design |
+
+Axe measures contrast against the plain page colour; text over the artwork was checked by eye on desktop and phone screenshots. Not verified: Firefox, Safari, real phones.

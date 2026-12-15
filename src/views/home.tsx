@@ -14,7 +14,7 @@ export function HomeView({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <Cinema locale={locale}
+      <Cinema styles={getDictionary(locale).header.styles}
         title={t.descriptor}
         scenes={[
           { name: "Hauratrons", description: studio.description, href: localizePath("/products", locale), action: t.explore },

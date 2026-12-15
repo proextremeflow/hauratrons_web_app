@@ -9,7 +9,8 @@
     "allSections": "Todas las secciones",
     "close": "Cerrar",
     "language": "Idioma: {language}. Cambiar idioma",
-    "languages": "Elige un idioma"
+    "languages": "Elige un idioma",
+    "styles": { "group": "Estilo de la página", "cinema": "Cine", "heaven": "Cielo", "limbo": "Limbo" }
   },
   "footer": {
     "studio": "Estudio",
@@ -247,7 +248,7 @@
         "items": [
           "No tiene cuentas de usuario ni inicio de sesión.",
           "No tiene formularios que recojan datos.",
-          "No instala cookies. El idioma elegido forma parte de la dirección de la página y no se guarda.",
+          "No instala cookies. El idioma elegido forma parte de la dirección de la página y no se guarda. El estilo visual elegido solo lo recuerda el navegador y nunca se envía a ningún sitio.",
           "No utiliza scripts de analítica, publicidad ni seguimiento.",
           "No carga tipografías, scripts ni contenidos de otros sitios web. Las tipografías se sirven desde este sitio."
         ]

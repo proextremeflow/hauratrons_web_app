@@ -6,6 +6,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { HauratronsMark } from "@/components/brand/hauratrons-mark";
 import { LanguageSelector } from "@/components/layout/language-selector";
+import { StyleSwitch, type StyleLabels } from "@/components/layout/style-switch";
 import type { NavItem } from "@/data/navigation";
 import type { Locale } from "@/i18n/config";
 import { knownPath, localizePath } from "@/i18n/routes";
@@ -20,6 +21,7 @@ type SiteHeaderProps = {
     close: string;
     language: string;
     languages: string;
+    styles: StyleLabels;
   };
 };
 
@@ -88,6 +90,10 @@ export function SiteHeader({ locale, navigation, labels }: SiteHeaderProps) {
         </nav>
 
         <div className="flex items-center gap-4 sm:gap-6">
+          {/* Phones have no room here: the same choice is in the menu. */}
+          <div className="hidden sm:block">
+            <StyleSwitch labels={labels.styles} compact />
+          </div>
           <LanguageSelector
             locale={locale}
             label={labels.language}
@@ -113,6 +119,9 @@ export function SiteHeader({ locale, navigation, labels }: SiteHeaderProps) {
         hidden={!open}
         className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-obsidian"
       >
+        <div className="shell pt-8 sm:hidden">
+          <StyleSwitch labels={labels.styles} />
+        </div>
         <nav aria-label={labels.allSections} className="shell py-10">
           <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {navigation.map((item) => {

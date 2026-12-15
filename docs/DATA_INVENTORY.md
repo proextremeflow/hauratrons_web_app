@@ -20,7 +20,7 @@ Summary: the public website **does not collect personal data on purpose**. The o
 
 No accounts, no forms, no cookies, no analytics, no advertising or tracking scripts, no fonts or scripts from other sites, no newsletter, no comments. Tests check the same-origin and no-cookie claims on seven pages (`e2e/site.spec.ts`).
 
-The home page keeps one value in the browser's local storage, `hauratrons.mood` (a number from 0 to 400, the position of the mood slider), only after the visitor moves the slider. It never leaves the browser and identifies nobody.
+The portal keeps one value in the browser's local storage, `hauratrons.style` (`cinema`, `heaven` or `limbo`, the chosen look), only after the visitor picks a look. The privacy notice says so in all four languages. It never leaves the browser and identifies nobody.
 
 ## Recipients and transfers
 

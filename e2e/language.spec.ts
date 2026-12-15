@@ -87,7 +87,7 @@ test("works with the keyboard", async ({ page, isMobile }) => {
 
 test("closes on an outside click and never shares the screen with the menu", async ({ page }) => {
   await page.goto("/de/about");
-  const menu = page.locator("header button").last();
+  const menu = page.locator("header button[aria-controls]").last();
   await button(page).click();
   await expect(list(page)).toBeVisible();
   await page.locator("h1").click({ position: { x: 4, y: 4 } });

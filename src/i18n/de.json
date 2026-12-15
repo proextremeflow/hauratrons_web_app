@@ -9,7 +9,8 @@
     "allSections": "Alle Bereiche",
     "close": "Schließen",
     "language": "Sprache: {language}. Sprache ändern",
-    "languages": "Sprache auswählen"
+    "languages": "Sprache auswählen",
+    "styles": { "group": "Stil der Seite", "cinema": "Kino", "heaven": "Himmel", "limbo": "Limbus" }
   },
   "footer": {
     "studio": "Studio",
@@ -247,7 +248,7 @@
         "items": [
           "Sie hat keine Benutzerkonten und keine Anmeldung.",
           "Sie hat keine Formulare, die Daten erheben.",
-          "Sie setzt keine Cookies. Die gewählte Sprache ist Teil der Seitenadresse und wird nicht gespeichert.",
+          "Sie setzt keine Cookies. Die gewählte Sprache ist Teil der Seitenadresse und wird nicht gespeichert. Den gewählten Stil der Seite merkt sich nur der Browser; er wird nirgendwohin gesendet.",
           "Sie verwendet keine Analyse-, Werbe- oder Tracking-Skripte.",
           "Sie lädt keine Schriften, Skripte oder Inhalte von anderen Websites. Die Schriften werden von dieser Website ausgeliefert."
         ]

@@ -1,7 +1,7 @@
 /**
  * The three looks of the portal. The choice is the `data-style` attribute of
- * `<html>`; `globals.css` holds the colours and the artwork of each look. All
- * of them share the golden neural network.
+ * `<html>`; `globals.css` holds the colours and the artwork of each look. Each
+ * has its own movement in the air: sparks, birds or rain.
  */
 export const visualStyles = ["cinema", "heaven", "limbo"] as const;
 export type VisualStyle = (typeof visualStyles)[number];

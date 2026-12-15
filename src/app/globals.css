@@ -37,8 +37,8 @@
  * Five brand colors per look (`data-style` on <html>, see lib/visual-style.ts).
  * Obsidian is always the page and Ivory the text on it, also in the light look.
  * Bronze is the single accent; Signal is reserved for "alive" states (status of
- * products that run today). Neuron is the gold of the neural network and of the
- * mark: the one color all looks have in common.
+ * products that run today). Gold is the colour of the mark and of the chosen
+ * option: the one color all looks have in common.
  */
 @theme static {
   /* Cinema: black and red. The default look. */
@@ -47,8 +47,7 @@
   --color-bronze: #ff635a;
   --color-ivory: #f4f1ee;
   --color-signal: #8aa0ae;
-  --color-neuron: #cdb377;
-  --color-neuron-light: #ffe4a3;
+  --color-gold: #cdb377;
 
   /* Derived tones, mixed from the palette rather than invented. */
   --color-ivory-soft: color-mix(in oklab, var(--color-ivory) 68%, var(--color-obsidian));
@@ -75,8 +74,7 @@
     --color-bronze: #1b5c9e;
     --color-ivory: #12253b;
     --color-signal: #2f7fb5;
-    --color-neuron: #b07d1c;
-    --color-neuron-light: #d99a1f;
+    --color-gold: #b07d1c;
     --color-ivory-soft: color-mix(in oklab, var(--color-ivory) 78%, var(--color-obsidian));
     --color-ivory-faint: color-mix(in oklab, var(--color-ivory) 62%, var(--color-obsidian));
     color-scheme: light;
@@ -90,7 +88,7 @@
     --color-bronze: #ecc470;
     --color-ivory: #f0f2f1;
     --color-signal: #b3c8d4;
-    --color-neuron: #e2bb66;
+    --color-gold: #e2bb66;
     --color-ivory-soft: color-mix(in oklab, var(--color-ivory) 80%, var(--color-obsidian));
     --color-ivory-faint: color-mix(in oklab, var(--color-ivory) 58%, var(--color-obsidian));
     background: var(--concrete) var(--color-obsidian);
@@ -230,13 +228,12 @@
 
 /*
  * Hero of the home page and header of every product page: a picture, a shade
- * that keeps the text readable, the neural network, then the content.
+ * that keeps the text readable, sparks, birds or rain, then the content.
  * `--art` picks one picture per look, so only that one is downloaded.
  */
 .cinema, .product-cinema {
   --art: url("/art/studio.webp");
   --ambience: sparks;
-  --neuron-rest: .1;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -247,7 +244,7 @@
 .cinema[data-scene="2"], [data-product="plot-armor"] { --art: url("/art/knight.webp"); }
 .cinema[data-scene="3"], [data-product="lunaguard"] { --art: url("/art/camera.webp"); --art-filter: grayscale(1) brightness(.6); }
 
-[data-style="heaven"] :is(.cinema, .product-cinema) { --art: url("/art/sky.webp"); --art-filter: none; --ambience: birds; --neuron-rest: .16; }
+[data-style="heaven"] :is(.cinema, .product-cinema) { --art: url("/art/sky.webp"); --art-filter: none; --ambience: birds; }
 [data-style="heaven"] :is(.cinema[data-scene="1"], [data-product="phantom-grid"]) { --art: url("/art/tower-day.webp"); }
 [data-style="heaven"] :is(.cinema[data-scene="3"], [data-product="lunaguard"]) { --art: url("/art/camera.webp"); }
 
@@ -268,7 +265,7 @@
 /* The header reaches both edges of the window, its text stays in the shell. */
 .product-cinema { max-width: none; padding-inline: max(clamp(1.25rem, 4vw, 3rem), calc((100% - 84rem) / 2 + 3rem)); }
 .product-cinema::before { opacity: .6; }
-/* The shade sits with the picture, so the neurons stay bright above both. */
+/* The shade sits with the picture, so what flies stays bright above both. */
 .cinema::after, .product-cinema::after {
   --shade: var(--color-obsidian);
   content: "";
@@ -279,7 +276,7 @@
     linear-gradient(90deg, color-mix(in srgb, var(--shade) 94%, transparent), color-mix(in srgb, var(--shade) 72%, transparent) 42%, transparent 85%),
     linear-gradient(transparent 45%, var(--shade) 96%);
 }
-.neurons { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.ambience { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .cinema-content { min-height: clamp(36rem, 52vw, 58rem); display: flex; flex-direction: column; justify-content: space-between; padding-block: 9% 2rem; gap: 2.5rem; }
 .cinema h1 { font-size: clamp(2rem,7.4vw,8rem); margin-block: 1.5rem; }
 .cinema-copy { max-width: 32rem; line-height: 1.6; font-size: 1.125rem; }
@@ -311,10 +308,10 @@
   color: var(--color-ivory-soft);
   cursor: pointer;
 }
-.style-option:is(:hover,[aria-pressed=true]) { border-color: var(--color-neuron); color: var(--color-ivory); }
+.style-option:is(:hover,[aria-pressed=true]) { border-color: var(--color-gold); color: var(--color-ivory); }
 .style-dot { display: grid; place-items: center; width: 2rem; height: 2.75rem; cursor: pointer; }
 .style-swatch { width: 1.125rem; height: 1.125rem; border: 1px solid #cdb377; border-radius: 50%; }
 .style-swatch[data-swatch="cinema"] { background: linear-gradient(135deg, #09090b 50%, #d3251f 50%); }
 .style-swatch[data-swatch="heaven"] { background: linear-gradient(135deg, #ffffff 50%, #7db8ea 50%); }
 .style-swatch[data-swatch="limbo"] { background: linear-gradient(135deg, #9a9f9f 50%, #52585a 50%); }
-[aria-pressed="true"] > .style-swatch { outline: 2px solid var(--color-neuron); outline-offset: 2px; }
+[aria-pressed="true"] > .style-swatch { outline: 2px solid var(--color-gold); outline-offset: 2px; }

@@ -159,3 +159,14 @@ The golden network is now made of nerve cells with branching dendrites and axons
 | End-to-end and accessibility | `playwright test` on port 3217, because 3210 was in use | 1406 passed, 0 failed, 154 skipped by design |
 
 Headless Chrome on the development PC kept the full refresh rate, also at phone size with the processor slowed down six times. Not verified: Firefox, Safari, real phones, battery use.
+
+## Neural network removed, sparks, birds and rain refined (2026-12-15)
+
+The owner found that the neural network made texts harder to read, so it is gone from every look. Sparks have depth, a glow below the edge and bursts; birds are drawn as geese with beating and gliding wings and fly above the headings; rain has three distances, gusts, fog and splashes. Under reduced motion nothing is drawn.
+
+| Check | Command | Result |
+|---|---|---|
+| Lint, typecheck, unit tests, build | `npm run check` | exit 0; 95 tests passed |
+| End-to-end and accessibility | `playwright test` on port 3217 | 1416 passed, 0 failed, 154 skipped by design |
+
+Not verified: Firefox, Safari, real phones, battery use.

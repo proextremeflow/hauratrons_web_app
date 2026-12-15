@@ -43,7 +43,7 @@ export function HauratronsMark({ className, animated = false, title }: MarkProps
         <path className="mark-stroke" style={stroke(2)} d="M32 27 L50 50 L68 27" pathLength={1} />
         <path className="mark-stroke" style={stroke(3)} d="M32 73 L50 50 L68 73" pathLength={1} />
       </g>
-      <g stroke="var(--color-neuron)" strokeWidth={5.5}>
+      <g stroke="var(--color-gold)" strokeWidth={5.5}>
         <path className="mark-stroke" style={stroke(1)} d="M32 22 L32 78" pathLength={1} />
         <path className="mark-stroke" style={stroke(1)} d="M68 22 L68 78" pathLength={1} />
       </g>
